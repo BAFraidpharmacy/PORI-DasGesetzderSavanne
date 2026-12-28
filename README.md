@@ -6,6 +6,7 @@ Ein Strategiespiel für den Browser. Zwölf afrikanische Wildtiere kämpfen um d
 <img src="docs/start.png" width="260" alt="Startbildschirm mit Kampagne und freiem Spiel">
 <img src="docs/spiel.png" width="260" alt="Laufende Partie auf der Karte mit sieben Gebieten">
 <img src="docs/weite-savanne.png" width="260" alt="Level 11 auf der großen Karte mit zwölf Gebieten">
+<img src="docs/wanderung.png" width="260" alt="Die Große Wanderung: Etappe 5 gegen die Kicherbande">
 </p>
 
 ## Spielen
@@ -13,6 +14,7 @@ Ein Strategiespiel für den Browser. Zwölf afrikanische Wildtiere kämpfen um d
 Du brauchst nur einen Browser auf Handy, Tablet oder Computer.
 
 - **Kampagne:** elf Level, als Entdecker (leicht) oder Stratege (wird immer schwerer)
+- **Die Große Wanderung:** kurze Etappen für zwischendurch, deine Herde wächst mit jedem Sieg
 - **Freies Spiel:** alle Tiere und alle drei Karten, gegen den Computer oder zu zweit an einem Gerät
 
 Auf dem iPhone oder iPad legst du das Spiel in Safari über „Teilen“ und „Zum Home-Bildschirm“ als App ab, auf Android in Chrome über das Menü und „Zum Startbildschirm hinzufügen“. Nach dem ersten Öffnen läuft es auch ohne Internet.
@@ -27,6 +29,12 @@ Auf dem iPhone oder iPad legst du das Spiel in Safari über „Teilen“ und „
 In den ersten vier Leveln sieht jeder die Tiere des anderen. Ab Level 5 wählt jeder morgens heimlich fünf Tiere aus einem Vorrat von 18.
 
 „Verjagen“ heißt: Ein gegnerisches Tier muss in ein Nachbargebiet umziehen. Kein Tier stirbt.
+
+### Die Große Wanderung
+
+Jede Etappe dauert nur einen Tag. Aus deiner Herde kommen zufällig fünf Tiere mit, und einmal darfst du neu mischen. Nach einem Sieg wählst du eine von drei Belohnungen: neue Tiere, einen Vorteil oder ein verlorenes Herz. Eine Niederlage kostet eines von drei Herzen, ein Unentschieden wird wiederholt.
+
+Ab Etappe 5 haben auch die Rivalen Vorteile. Das rote Schild über der Karte zeigt, welche. In Etappe 8 warten die Alten der Savanne, danach geht es endlos weiter.
 
 ### Die weite Savanne
 
@@ -79,4 +87,4 @@ Spielstände liegen nur im Browser des jeweiligen Geräts. Das Spiel sendet kein
 
 ## Stand
 
-Prototyp. Alle zwölf Tiere, drei Karten und elf Level sind spielbar. Geplant ist ein Finale.
+Prototyp. Alle zwölf Tiere, drei Karten, elf Level und die Große Wanderung sind spielbar. Geplant ist ein Finale.

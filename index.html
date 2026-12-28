@@ -33,6 +33,7 @@ button:focus-visible,g[role=button]:focus-visible{outline:3px solid var(--ink);o
 .sc b{font:800 23px/1 Grandstander,sans-serif;min-width:34px;height:34px;border-radius:99px;display:grid;place-items:center;background:#fff;color:var(--ink);padding:3px 7px 0}
 #s0{left:max(12px,calc(50% - 268px))}#s1{right:max(12px,calc(50% - 268px));background:var(--p1);flex-direction:row-reverse;padding:0 6px 0 14px}#s1 b{border-radius:10px}
 .sc.on{box-shadow:0 0 0 4px var(--sun),0 4px 14px #3a1c0a40}
+#rvb{position:absolute;z-index:3;top:45px;left:calc(max(12px,50% - 268px) + 88px);right:calc(max(12px,50% - 268px) + 136px);width:fit-content;margin:auto;min-height:28px;padding:3px 7px;border-radius:99px;background:var(--p1,#b93622);color:#fff;font:800 min(12px,3vw)/1.2 Nunito,sans-serif;white-space:nowrap}#rvb[hidden]{display:none}.eng2 #day{top:9px}.eng2 #rvb{top:30px}
 #day{position:absolute;top:25px;left:calc(max(12px,50% - 268px) + 88px);right:calc(max(12px,50% - 268px) + 136px);white-space:nowrap;text-align:center;font:800 16px/1.3 Grandstander,sans-serif;pointer-events:none;transition:color .9s}
 .hx{cursor:pointer}.hx.no{cursor:default}.hx:focus{outline:none}
 .hx polygon{fill:#fff;fill-opacity:0;stroke:none;stroke-width:3;stroke-linejoin:round}
@@ -43,7 +44,7 @@ button:focus-visible,g[role=button]:focus-visible{outline:3px solid var(--ink);o
 .pop{animation:po .45s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:center}@keyframes po{from{transform:scale(0);opacity:0}}
 </style>
 <div id="stage"><svg id="map" viewBox="0 0 390 450" role="group" aria-label="Spielkarte"></svg>
-<div class="sc" id="s0"><b>0</b><span></span></div><div id="day"></div><div class="sc" id="s1"><b>0</b><span></span></div></div>
+<div class="sc" id="s0"><b>0</b><span></span></div><div id="day"></div><button id="rvb" hidden></button><div class="sc" id="s1"><b>0</b><span></span></div></div>
 <style>
 #panel{position:relative;z-index:3;background:var(--ground);border-radius:24px 24px 0 0;margin-top:-20px;box-shadow:0 -8px 24px #3a1c0a2e;padding:10px 0 20px}
 #panel>*{max-width:560px;margin-inline:auto}
@@ -73,6 +74,8 @@ button:focus-visible,g[role=button]:focus-visible{outline:3px solid var(--ink);o
 .big #hand.four .pk{grid-template-columns:minmax(0,1fr);padding:4px 0;font-size:12.500px;gap:0}.big #hand.four .pk svg{grid-row:auto}.big #hand .pk small{font-size:12px}
 .big #hand .pk b{width:16px}.big #hand .pk button{width:32px;height:44px;border-radius:11px}
 .big #hand .bk{height:84px}
+.big #hand.eng{grid-template-columns:repeat(var(--n),minmax(0,1fr))!important;gap:5px;padding:4px 6px}.big #hand.eng>button{position:relative;font-size:min(12.500px,3vw);letter-spacing:-.2px}.big #hand.eng small{font-size:min(12px,2.900vw)}
+#hand i{position:absolute;top:3px;right:3px;min-width:19px;height:19px;border-radius:99px;background:var(--p0);color:#fff;font:800 12.500px/19px Nunito,sans-serif}
 .big #panel{display:grid;grid-template-columns:minmax(0,1fr) auto;max-width:none}.big #msg,.big #act,.big #hand{grid-column:1/-1;width:100%}
 .big #opp{padding:0 0 0 12px;margin:0;font-size:13px;gap:3px;justify-content:flex-start;flex-wrap:nowrap}.big #opp svg{width:26px;height:23px}.big #opp>.t{display:none}
 .big #bar{padding:0 8px 0 4px;margin:0;gap:4px}.big #bar button{font-size:14px;padding:4px 10px;min-width:44px;background:none}
@@ -117,7 +120,24 @@ dialog .go{width:100%;min-height:52px;font-size:18px;margin-top:6px}
 <p>Setze deine Tiere und hole dir vor jedem Sonnenuntergang die Mehrheit in den Gebieten.</p>
 <button class="go" id="resume" hidden>Partie fortsetzen</button>
 <h2 style="font-size:22px;margin-top:16px">Kampagne</h2><div class="pf" id="pfs"></div>
+<h2 style="font-size:22px;margin-top:16px">Für zwischendurch</h2><div class="pf"><button id="wand" style="background:var(--sun)"></button></div>
 <div class="two"><button id="free">Freies Spiel</button><button class="helpb">Regeln</button></div></dialog>
+
+<style>
+.herz{display:flex;gap:4px;justify-content:center;margin:2px 0 6px}.herz svg{width:26px;height:24px}
+#trail{display:block;width:100%;background:#d9a860;border-radius:16px}#trail text{font:800 13px Nunito,sans-serif;text-anchor:middle;fill:var(--ink)}
+.reihe{display:flex;justify-content:space-between;gap:2px;background:var(--soft);border-radius:14px;padding:6px 8px;margin:4px 0}.reihe svg{width:19%;max-width:66px;height:52px}
+.vor{display:flex;flex-wrap:wrap;gap:4px 6px;margin:6px 0}.vor span{background:var(--soft);border-radius:99px;padding:3px 10px;font-size:13px}
+#dStage h2,#dLoot h2{font-size:25px}#dStage p,#dLoot p{margin:6px 0}
+.loot{display:grid;gap:10px;margin:12px 0}.loot button{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;text-align:left;min-height:84px;background:var(--card);box-shadow:0 3px 12px #3a1c0a2e;border-radius:18px;padding:8px 14px}.loot svg{width:64px;height:58px}.loot small{display:block;font-weight:600;font-size:14px;line-height:1.3;margin-top:2px}
+</style>
+<dialog id="dWand" aria-labelledby="t8"><h2 id="t8">Die Große Wanderung</h2><p>Jede Etappe dauert nur einen Tag. Aus deiner Herde kommen zufällig fünf Tiere mit. Gewinnst du, wird deine Herde stärker. Du hast drei Herzen.</p>
+<fieldset><legend>Wie möchtest du spielen?</legend><label><input type="radio" name="ws" id="ws0" value="0" checked><span>Entdecker<small id="wr0"></small></span></label><label><input type="radio" name="ws" id="ws1" value="1"><span>Stratege<small id="wr1"></small></span></label></fieldset>
+<button class="go" id="wneu">Losziehen</button><button class="lnk home">Zurück</button></dialog>
+<dialog id="dStage" aria-labelledby="t9"><svg id="trail" viewBox="0 0 360 74" role="img"></svg><div class="herz" id="wherz"></div><h2 id="t9"></h2><p id="wmap" class="dim"></p><div class="reihe" id="wopp"></div><p id="wadv" class="dim"></p><p>Heute ziehen mit dir:</p><div class="reihe" id="wme"></div><div class="vor" id="wvor"></div><button class="go" id="wlos">Los geht’s</button><button class="lnk" id="wmix"></button><button class="lnk home">Zur Startseite</button></dialog>
+<dialog id="dLoot" aria-labelledby="t10"><h2 id="t10"></h2><p id="wres"></p><p><b>Wähle eine Belohnung:</b></p><div class="loot" id="wloot"></div><p class="dim">Deine Herde:</p><div class="vor" id="wherd"></div></dialog>
+<dialog id="dRiv" aria-labelledby="t12"><h2 id="t12"></h2><p id="rtx"></p><p id="rme"></p><button class="go" id="rok">Weiterspielen</button></dialog>
+<dialog id="dOver" aria-labelledby="t11"><h2 id="t11"></h2><p id="wend"></p><div class="reihe" id="wpar"></div><div class="vor" id="wvor2"></div><button class="go" id="wagain">Noch eine Wanderung</button><button class="lnk home">Zur Startseite</button></dialog>
 
 <dialog id="dNew" aria-labelledby="t4"><h2 id="t4">Neuer Spielstand</h2>
 <p><label for="pname">Wie heißt du?</label></p><input type="text" id="pname" maxlength="16" autocomplete="off">
@@ -143,6 +163,7 @@ dialog .go{width:100%;min-height:52px;font-size:18px;margin-top:6px}
 <p><b>Verjagen:</b> Das Tier zieht in ein Nachbargebiet. Wohin, bestimmt der Verjagende. Die Schwergewichte Elefant, Nashorn und Nilpferd weichen nur einer Büffelherde.</p>
 <p><b>Gelbes Ausrufezeichen:</b> Dieses Tier hat seine Fähigkeit noch. Ein Gepard kann noch laufen, ein Krokodil liegt noch auf der Lauer.</p>
 <p><b>Geheime Wahl:</b> Jeder hat einen Vorrat von 18 Tieren für die ganze Partie. Jeden Tag wählst du verdeckt 5 davon, 3 bleiben am Ende übrig. Der Gegner sieht nur, was schon auf der Karte steht.</p>
+<p><b>Die Große Wanderung:</b> Eine Etappe dauert nur einen Tag. Nach jedem Sieg wählst du eine Belohnung für deine Herde. Nach drei Niederlagen ist Schluss, ein Unentschieden wird wiederholt.</p>
 <p><b>Reichweite:</b> Sie zählt nur in der weiten Savanne. Du setzt in deine Startgebiete oder neben eines deiner Tiere. Das Zebra kommt zwei Gebiete weit, der Gepard drei. Das Krokodil darf immer in den Fluss und der Geier überallhin.</p>
 <p>Am nächsten Tag beginnt, wer vorne liegt. So hat der andere den letzten Zug.</p>
 <button class="go" id="closeHelp">Verstanden</button></dialog>
@@ -166,13 +187,15 @@ const fresh=(kits,secret,map=0)=>({map,kits,snap:null,day:kits.map(k=>amount(k,D
  c:[0,1].map(()=>AR[map].map(zero)),gf:[0,1].map(()=>AR[map].map(()=>0)),trap:[0,1].map(()=>AR[map].map(()=>0)),gw:[0,1].map(()=>AR[map].map(()=>0)),rt:5,blk:[-1,-1],hand:secret?[zero(),zero()]:kits.map(k=>amount(k,DAY3,DAY4)),sc:[0,0],round:0,turn:0,starter:0,days:[]});
 const copy=s=>({...s,c:s.c.map(p=>p.map(a=>a.slice())),gf:s.gf.map(g=>g.slice()),trap:s.trap.map(g=>g.slice()),gw:s.gw.map(g=>g.slice()),blk:s.blk.slice(),hand:s.hand.map(h=>h.slice()),sc:s.sc.slice(),days:s.days.slice()});
 const herd=n=>n?ZEBRA[0]+ZEBRA[1]*(n-1):0;
-const str=(s,p,a)=>{const c=s.c[p][a];let x=herd(c[1]);for(let t=0;t<N;t++)x+=c[t]*BASE[t];if(c[6]&&wet(s,a))x+=c[6]*HIPPO;if(c[8]&&(c[2]||s.c[1-p][a][2]))x+=c[8]*LACH;return x};
+// Wanderung: s.up[p] = Vorteile eines Spielers. b Zusatzstärke je Tier, z erstes Zebra, w am Wasser, h Büffelherde ab, g Geier volle Punkte
+const plus=(s,p,a,c)=>{const u=s.up[p];let x=0,n=0;for(let t=0;t<N;t++)if(c[t]){n=1;x+=c[t]*u.b[t]}if(c[1])x+=u.z;if(n&&u.w&&wet(s,a))x+=u.w;return x},voll=(s,p)=>s.up&&s.up[p].g,HB=(v,f)=>f?v:Math.ceil(v/2);
+const str=(s,p,a)=>{const c=s.c[p][a];let x=herd(c[1]);for(let t=0;t<N;t++)x+=c[t]*BASE[t];if(c[6]&&wet(s,a))x+=c[6]*HIPPO;if(c[8]&&(c[2]||s.c[1-p][a][2]))x+=c[8]*LACH;if(s.up)x+=plus(s,p,a,c);return x};
 const lead=(s,a)=>{const x=str(s,0,a)-str(s,1,a);if(x)return x>0?0:1;const e=s.c[0][a][0]>0,f=s.c[1][a][0]>0;return e===f?-1:e?0:1};
 const left=(s,p)=>s.hand[p].reduce((a,b)=>a+b,0);
 const guarded=(s,q,a)=>s.c[q][a][3]>0;
 const chase=(s,p,a)=>[1,2,3,5,7,8,9,10,11].filter(v=>s.c[1-p][a][v]>0),heavies=(s,p,a)=>[0,4,6].filter(v=>s.c[1-p][a][v]>0);
 // Wen kann Tier t beim Setzen verjagen? Löwe: alle Leichten. Büffel ab dem dritten im Gebiet: Schwergewichte.
-const wants=(s,p,t,a)=>t===2?chase(s,p,a):t===9&&s.c[p][a][9]>=HERDE-1?heavies(s,p,a):[],targets=(s,p,t,a)=>guarded(s,1-p,a)||springs(s,p,t,a)?[]:wants(s,p,t,a);
+const wants=(s,p,t,a)=>t===2?chase(s,p,a):t===9&&s.c[p][a][9]>=(s.up?s.up[p].h:HERDE)-1?heavies(s,p,a):[],targets=(s,p,t,a)=>guarded(s,1-p,a)||springs(s,p,t,a)?[]:wants(s,p,t,a);
 // Schnappt ein gegnerisches Krokodil zu, wenn p hier t setzt?
 const springs=(s,p,t,a)=>s.trap[1-p][a]>0&&!HEAVY[t]&&!guarded(s,p,a);
 function apply(s,p,m){s=copy(s);const o=1-p;s.hand[p][m.t]--;
@@ -190,10 +213,10 @@ const canRun=(s,p,t=5)=>legs(s,p,t).some(n=>n>0);
 function bestRun(s,p,t=5){const g=p?-1:1;let b=ev(s)*g+.5,r=null;for(const a of A(s))if(legs(s,p,t)[a])for(const d of nb(s,a)){const e=ev(runTo(s,p,a,d,t))*g;if(e>b)b=e,r={a,d}}return r}
 function autoRun(s,t=5){for(const p of[s.starter,1-s.starter]){let r;while(canRun(s,p,t)&&(r=bestRun(s,p,t)))s=runTo(s,p,r.a,r.d,t)}return s}
 // Trostpunkte: Der Geier bringt dem Verlierer eines Gebiets die Hälfte, aufgerundet
-const trost=(s,a)=>{const l=lead(s,a);return l>=0&&s.c[1-l][a][11]?Math.ceil(V(s)[a]/2):0};
+const trost=(s,a)=>{const l=lead(s,a);return l>=0&&s.c[1-l][a][11]?HB(V(s)[a],voll(s,1-l)):0};
 function score(s){s=copy(s);const w=A(s).map(a=>lead(s,a)),g=[0,0];w.forEach((p,a)=>{if(p>=0){g[p]+=V(s)[a];g[1-p]+=trost(s,a)}});s.sc[0]+=g[0];s.sc[1]+=g[1];s.days.push(g);return[s,w]}
 function nextDay(s){s=copy(s);s.round++;s.blk=[-1,-1];s.rt=5;s.gw=s.c.map(p=>p.map(a=>a[10]));s.hand=s.pool?[zero(),zero()]:s.day.map(h=>h.slice());s.starter=s.sc[0]>s.sc[1]?0:s.sc[1]>s.sc[0]?1:Math.random()<.5?0:1;s.turn=s.starter;return s}
-function ev(s,done){const VAL=V(s);let e=s.sc[0]-s.sc[1];const f=2-s.round;for(const a of A(s)){const m=str(s,0,a)-str(s,1,a),l=lead(s,a);const w=l<0?0:VAL[a]-(s.c[1-l][a][11]?Math.ceil(VAL[a]/2):0);if(!done)e+=(l===1?-w:w)+.03*m;const k=m||(l===0?.25:l===1?-.25:0);e+=f*(l<0?VAL[a]:w)*.8*k/(1.5+Math.abs(k))}return e}
+function ev(s,done){const VAL=V(s);let e=s.sc[0]-s.sc[1];const f=2-s.round;for(const a of A(s)){const m=str(s,0,a)-str(s,1,a),l=lead(s,a);const w=l<0?0:VAL[a]-(s.c[1-l][a][11]?HB(VAL[a],voll(s,1-l)):0);if(!done)e+=(l===1?-w:w)+.03*m;const k=m||(l===0?.25:l===1?-.25:0);e+=f*(l<0?VAL[a]:w)*.8*k/(1.5+Math.abs(k))}return e}
 function roll(s,p){while(left(s,p)){const v=moves(s,p),g=p?-1:1;let b=-1e9,n=null;for(let k=0;k<Math.min(7,v.length);k++){const q=apply(s,p,v[Math.random()*v.length|0]),e=ev(q)*g;if(e>b)b=e,n=q}s=n;p=1-p}const[q]=score(autoRun(s));if(s.round===2){const d=q.sc[0]-q.sc[1];return d+8*Math.sign(d)}return ev(q,true)}
 // Geheime Wahl: unseen = was der Gegner höchstens haben kann (Hand und Vorrat zusammen)
 const unseen=(s,p)=>s.hand[p].map((n,t)=>n+s.pool[p][t]);
@@ -216,12 +239,28 @@ const LEVELS=[
  {t:[11],name:'Der Geier',kits:[[0,1,2,11],[4,9,2,3]],secret:true,choose:[[0,4],[1,9,10],[2,5,7]],rule:'Er gewinnt, wenn andere kämpfen: Der Geier hat nur Stärke 1. Verlierst du ein Gebiet, in dem dein Geier sitzt, bekommst du trotzdem die Hälfte der Punkte, aufgerundet. Mehrere Geier im selben Gebiet bringen nicht mehr als einer. Bei Gleichstand gehen auch Geier leer aus.',cap:'Du verlierst den Fluss, aber dein Geier holt noch 2 Punkte.',win:'Jetzt kennst du alle zwölf Tiere.'},
  {t:[98],name:'Die weite Savanne',kits:[[0,1,5,11],[0,1,2,3]],secret:true,map:2,choose:[[0,4,6],[1,9,10],[5,2,7],[11,3,8]],rule:'Eine große Karte mit zwölf Gebieten, und jetzt zählt der Weg: Du beginnst unten, der Computer oben. Setzen darfst du nur in deine Startgebiete oder neben eines deiner Tiere. Das Zebra kommt zwei Gebiete weit, der Gepard drei. Das Krokodil darf immer in den Fluss und der Geier überallhin.',cap:'So weit kommst du vom Elefanten aus: Dunkel erreicht jedes Tier, heller nur Zebra und Gepard, ganz hell nur der Gepard.',win:'Die weite Savanne gehört dir.'}];
 const AI=[[4,4,0,0,0,0,0,0,0,0,0],[1,1,2,3,3,3,3,3,3,3,3]];
+
+// ---- Die Große Wanderung: kurze Etappen (ein Tag), wachsende Herde
+const PERK=[['Dickhäuter','Deine Elefanten haben Stärke 3.',0],['Leitzebra','Dein erstes Zebra in einem Gebiet zählt 3 statt 1.',1],['Rudelführer','Deine Löwen haben Stärke 2.',2],['Große Familie','Deine Erdmännchen haben Stärke 2.',3],['Panzerhaut','Deine Nashörner haben Stärke 3.',4],['Sprinter','Deine Geparden haben Stärke 2.',5],['Landgang','Deine Nilpferde bekommen +1: am Wasser 4, an Land 1.',6],['Scharfe Zähne','Deine Krokodile haben Stärke 3.',7],['Lautes Lachen','Deine Hyänen bekommen +1: Stärke 2, mit Löwe 4.',8],['Kleine Stampede','Schon dein zweiter Büffel im Gebiet verjagt ein Schwergewicht.',9],['Kräftige Gnus','Deine Gnus haben Stärke 3.',10],['Großer Hunger','Deine Geier holen bei einer Niederlage die vollen Punkte.',11],['Wasserstelle','In jedem Wassergebiet, in dem du stehst, bekommst du +1 Stärke.',-1],['Abendstern','Der Computer beginnt immer. Du hast den letzten Zug.',-1],['Zweiter Blick','Du darfst vor jeder Etappe einmal öfter neu mischen.',-1],['Glückstag','Ein Unentschieden zählt für dich als Sieg.',-1]];
+const vorteil=l=>{const u={b:zero(),z:0,w:0,h:HERDE,g:0};for(const i of l){if(i===1)u.z=2;else if(i===9)u.h=2;else if(i===11)u.g=1;else if(i===12)u.w=1;else if(i<11)u.b[i]++}return u};
+const PACK=[2,3,2,2,2,2,2,2,2,3,2,2],HERDE0=[2,3,2,1,0,0,0,0,0,0,0,0];
+// Rivalen: Name, Karte, fünf Tiere, Vorteil, Spruch
+const RIVAL=[['Die Streifenbande',0,[1,1,1,1,3],1],['Das Löwenrudel',0,[2,2,2,0,3],2],['Die Dickhäuter',0,[0,0,4,2,3],0],['Die Flussbande',1,[6,6,7,7,3],6],['Die Kicherbande',0,[8,8,8,2,2],8],['Die Büffelwalze',1,[9,9,9,9,2],9],['Der große Gnu-Zug',1,[10,10,5,2,3],10],['Die Geierbande',0,[11,11,0,4,2],11],['Die Sprinter',1,[5,5,5,1,1],5],['Die Wächter',0,[3,3,4,4,1],3],['Die Alten der Savanne',2,[0,4,10,2,8],0]];
+const hand=l=>{const h=zero();l.forEach(t=>h[t]++);return h},arten=h=>h.flatMap((n,t)=>n?[t]:[]);
+// Drei Belohnungen: mindestens ein Tier und ein Vorteil. {t} Tiere, {k} Vorteil, {l:1} Herz
+function beute(w){const mix=l=>l.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),T=mix(PACK.map((_,t)=>({t}))),K=mix(PERK.flatMap((k,i)=>!w.k.includes(i)&&(k[2]<0||w.h[k[2]]>1)?[{k:i}]:[]).concat(w.l<3?[{l:1}]:[]));const o=[T[0],K[0]||T[2]];o.push(Math.random()<.5&&K[1]?K[1]:T[1]);return mix(o)}
+const nimm=(w,x)=>{if(x.t!==undefined)w.h[x.t]+=PACK[x.t];else if(x.k!==undefined)w.k.push(x.k);else w.l=Math.min(3,w.l+1);return w};
+// Wer wartet in Etappe n (ab 0)? Ab Etappe 5 mit Vorteil, in Etappe 8 die Alten, danach endlos mit immer mehr Vorteilen
+const STUFE=[[0,8,9],[1,4],[3,5,7],[6,1,9],[5,4,1],[3,7,9],[2,6],[10]],WKI=[[4,4,4,0,0,0,1,1,1],[0,0,1,1,3,3,3,3,3]];
+function rivale(w){const n=w.n,all=STUFE[n]||[0,1,2,3,4,5,6,7,8,9,10],neu=all.filter(v=>!(w.old||[]).slice(-7).includes(v)),l=neu.length?neu:all,v=l[Math.random()*l.length|0],k=n<4?[]:[RIVAL[v][3]];if(n===7||n>8)k.push(12);const b=RIVAL[v][2].filter(t=>![1,9,11].includes(t));for(let i=9;i<n&&b.length;i++)k.push(b[(i*2)%b.length]);w.old=[...(w.old||[]),v];return{v,k}}
+function etappe(my,k,riv,rk,start){const s=fresh([arten(my),arten(hand(RIVAL[riv][2]))],false,RIVAL[riv][1]);s.hand=[my.slice(),hand(RIVAL[riv][2])];s.round=2;s.up=[vorteil(k),vorteil(rk)];s.starter=s.turn=k.includes(13)?1:start;return s}
 </script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const NAME=['Elefant','Zebra','Löwe','Erdmännchen','Nashorn','Gepard','Nilpferd','Krokodil','Hyäne','Büffel','Gnu','Geier'],ACC=['einen Elefanten','ein Zebra','einen Löwen','ein Erdmännchen','ein Nashorn','einen Geparden','ein Nilpferd','ein Krokodil','eine Hyäne','einen Büffel','ein Gnu','einen Geier'],DEM=['dem Elefanten','dem Zebra','dem Löwen','dem Erdmännchen','dem Nashorn','dem Geparden','dem Nilpferd','dem Krokodil','der Hyäne','dem Büffel','dem Gnu','dem Geier'],NOM=['der Elefant','das Zebra','der Löwe','das Erdmännchen','das Nashorn','der Gepard','das Nilpferd','das Krokodil','die Hyäne','der Büffel','das Gnu','der Geier'];
 const SHORT=['Stärke 2, bleibt immer','jedes weitere +4','verjagt ein Tier','hält Wache','sperrt das Gebiet','läuft am Abend','am Wasser 3, sonst 0','lauert am Wasser','mit Löwe Stärke 3','zu dritt gegen Schwere','zieht am Morgen','halbe Punkte bei Niederlage'];
+const KURZ=['bleibt immer','weitere +4','verjagt','hält Wache','sperrt','läuft','am Wasser','lauert','mit Löwe','zu dritt','Stärke 2','tröstet'];
 const LONG=['Stärke 2. Schwergewicht. Bei Gleichstand gewinnst du, wenn nur du dort einen Elefanten hast.','Das erste Zebra in einem Gebiet zählt 1, jedes weitere 4. Zwei zählen also 5, drei zählen 9.','Stärke 1. Verjagt beim Setzen ein gegnerisches Tier.','Stärke 1. Solange es da ist, kann in diesem Gebiet keines deiner Tiere verjagt werden.','Stärke 2. Der Gegner darf in seinem nächsten Zug nicht in dieses Gebiet setzen. Schwergewicht.','Stärke 1. Darf einmal pro Partie direkt vor Sonnenuntergang ein Gebiet weiterlaufen.','Am Wasser Stärke 3, an Land 0. Schwergewicht.','Stärke 2. Darf nur ans Wasser. Verjagt einmal das nächste gegnerische Tier, das dorthin gesetzt wird. Schwergewichte und bewachte Tiere lassen sich davon nicht stören.','Stärke 1, aber 3, wenn ein Löwe im selben Gebiet ist. Es ist egal, wem der Löwe gehört.','Stärke 2. Ab dem dritten eigenen Büffel im Gebiet verjagt jeder neu gesetzte Büffel dort ein gegnerisches Schwergewicht.','Stärke 2. Jeden Morgen nach einer Wertung darf eines deiner Gnus ein Gebiet weiterziehen.','Stärke 1. Verlierst du das Gebiet, bekommst du trotzdem die Hälfte der Punkte, aufgerundet.'];
 const AREAS=[['Wasserloch','Felsen','Akazien','Fluss','Hügel','Busch','Grasland'],['Furt','Quelle','Akazien','Steppe','Sumpf','Busch','Hügel'],['Felsen','Akazien','Schlucht','Steppe','Hügel','Fluss','Furt','Dünen','Grasland','Palmen','Baobab','Busch']],INTOS=[['ans Wasserloch','zu den Felsen','zu den Akazien','an den Fluss','auf den Hügel','in den Busch','ins Grasland'],['an die Furt','an die Quelle','zu den Akazien','in die Steppe','in den Sumpf','in den Busch','auf den Hügel'],['zu den Felsen','zu den Akazien','in die Schlucht','in die Steppe','auf den Hügel','an den Fluss','an die Furt','in die Dünen','ins Grasland','zu den Palmen','zum Baobab','in den Busch']];
 const WEG=RANGE.map((n,t)=>t===7?'immer am Fluss':n>90?'überall':n+' weit'),big=()=>S?.map===2;
@@ -238,10 +277,12 @@ const name=(n,w)=>`<g transform="translate(${w?5:0} ${ART.G.nm})"><text font-siz
 
 let VW=null,S=null,duo=false,ai=1,camp=null,sel=-1,pend=null,busy=false,last=null,scored=null,hist=[],note='',run=0,shown=false,PF=[],cur=-1,store=true;
 const AREA=new Proxy({},{get:(_,a)=>AREAS[S?.map||0][a]}),INTO=new Proxy({},{get:(_,a)=>INTOS[S?.map||0][a]});
+const kompakt=()=>S&&(S.map===2||S.wand);
+let WD={w:null,best:[0,0],st:0};
 const vsAI=()=>!duo,who=p=>vsAI()?(p?'Computer':'Du'):(p?'Rot':'Blau'),conceal=()=>S&&S.pool&&!S.pick&&!S.run&&!S.snap&&!duoShown()&&!scored&&!busy,duoShown=()=>vsAI()||shown,human=()=>S&&!S.pick&&!conceal()&&!busy&&!scored&&(!vsAI()||S.turn===0);
 const ready=()=>pend&&(!pend.need||pend.d>=0);
 const snap=()=>({v:6,S,duo,ai,camp,last,scored,hist:hist.slice(-3),note:busy?'':note,cur});
-const save=()=>{try{localStorage.setItem('savanne-profile',JSON.stringify(PF));S?localStorage.setItem('savanne-partie',JSON.stringify(snap())):localStorage.removeItem('savanne-partie')}catch{store=false}};
+const save=()=>{try{localStorage.setItem('savanne-wanderung',JSON.stringify(WD));localStorage.setItem('savanne-profile',JSON.stringify(PF));S?localStorage.setItem('savanne-partie',JSON.stringify(snap())):localStorage.removeItem('savanne-partie')}catch{store=false}};
 const open=(...ids)=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());ids.forEach(i=>{$(i).showModal();$(i).scrollTop=0})};
 
 function sky(real){const n=S?(scored||(real.run&&real.rt!==10)?10:real.run?0:real.snap&&!left(real,0)&&!left(real,1)?9:real.pick?0:10-left(real,0)-left(real,1)):3;ART.time(.06+n*.088);$('day').style.color=n>7?'#fff6e3':'#2b1c12'}
@@ -252,7 +293,7 @@ function draw(){
  const VAL=V(base),bite=!!pend&&!rn&&!sn&&springs(base,p,pend.t,pend.a),v=ready()&&!bite?(sn?apply(real,sn.p,{...sn.m,x:pend.d}):rn?runTo(base,p,pend.a,pend.d,rt):apply(base,p,pend)):base;
  sky(real);ART.map(base.map||0);
  for(const i of[0,1]){$('s'+i).lastChild.textContent=who(i);$('s'+i).firstChild.textContent=base.sc[i];$('s'+i).classList.toggle('on',!!S&&!scored&&!S.pick&&p===i)}
- $('day').textContent=S?`Tag ${base.round+1}/3`:'';
+ $('day').textContent=S?(S.wand?`Etappe ${WD.w?WD.w.n+1:''}`:`Tag ${base.round+1}/3`):'';
  const dest=pend&&pend.need?nb(S,pend.a):[],bl=!rn&&!sn&&!scored&&S&&!S.pick?base.blk[p]:-1;let h='',lb='',figs=[];
  ART.P.forEach(([x,y],a)=>{
   const s0=str(v,0,a),s1=str(v,1,a),l=lead(v,a),ok=can&&(rn?(pend?dest.includes(a)||legs(base,p,rt)[a]:legs(base,p,rt)[a]):sn?dest.includes(a):sel>=0&&(pend?dest.includes(a):may(base,p,sel,a)));
@@ -270,14 +311,14 @@ function draw(){
  ART.cells(h);ART.animals(figs);ART.lab(lb);if(!VW)ART.clear();
  // Hände
  const pk=S&&S.pick,hp=pk?pk.p:vsAI()?0:p,o=1-hp,kit=base.kits[hp],hid=conceal()||(pk&&pk.cover);
- $('hand').className=kit.length>3?'four':'';$('app').className=S&&big()?'big':'';
- $('hand').innerHTML=hid?'<div class="bk"></div>'.repeat(3):pk?kit.map(t=>{const n=pk.n[t],sum=pk.n.reduce((a,b)=>a+b);return`<div class="pk">${pic(t,pk.p)}<span>${NAME[t]}</span><small>${S.pool[pk.p][t]-n} im Vorrat</small><div><button data-m="${t}" aria-label="${NAME[t]} weniger" ${n?'':'disabled'}>−</button><b>${n}</b><button data-p="${t}" aria-label="${NAME[t]} mehr" ${sum<5&&n<S.pool[pk.p][t]?'':'disabled'}>+</button></div></div>`}).join(''):kit.map(t=>`<button data-t="${t}" aria-pressed="${sel===t}" ${!can||rn||sn||!base.hand[hp][t]?'disabled':''}>${pic(t,hp)}<span>${base.hand[hp][t]} × ${NAME[t]}</span><small>${big()?WEG[t]:SHORT[t]}</small></button>`).join('');
+ $('hand').className=kit.length>3?'four':'';const k0=S?.wand&&WD.w&&WD.w.R.k.length;{const k=S?.wand&&WD.w?[...new Set(WD.w.R.k)]:[];$('rvb').hidden=!k.length;$('rvb').textContent=k.length>1?`★ ${k.length} Vorteile`:k.length?`★ ${PERK[k[0]][0]}`:'';$('rvb').setAttribute('aria-label','Vorteil der Rivalen ansehen')}$('stage').classList.toggle('eng2',!!(k0&&S?.map===2));$('app').className=kompakt()?'big':'';$('hand').style.setProperty('--n',Math.max(3,kit.length));$('hand').classList.toggle('eng',!!S?.wand);
+ $('hand').innerHTML=hid?'<div class="bk"></div>'.repeat(3):pk?kit.map(t=>{const n=pk.n[t],sum=pk.n.reduce((a,b)=>a+b);return`<div class="pk">${pic(t,pk.p)}<span>${NAME[t]}</span><small>${S.pool[pk.p][t]-n} im Vorrat</small><div><button data-m="${t}" aria-label="${NAME[t]} weniger" ${n?'':'disabled'}>−</button><b>${n}</b><button data-p="${t}" aria-label="${NAME[t]} mehr" ${sum<5&&n<S.pool[pk.p][t]?'':'disabled'}>+</button></div></div>`}).join(''):kit.map(t=>`<button data-t="${t}" aria-pressed="${sel===t}" ${!can||rn||sn||!base.hand[hp][t]?'disabled':''}>${pic(t,hp)}<span>${S?.wand?NAME[t]:base.hand[hp][t]+' × '+NAME[t]}</span>${S?.wand?`<i>${base.hand[hp][t]}</i>`:''}<small>${big()?WEG[t]:S?.wand?(S.up[hp].b[t]||(t===1&&S.up[hp].z)||(t===9&&S.up[hp].h<HERDE)||(t===11&&S.up[hp].g)?'★ ':'')+(t===10?`Stärke ${2+S.up[hp].b[10]}`:t===9&&S.up[hp].h<HERDE?'zu zweit':KURZ[t]):SHORT[t]}</small></button>`).join('');
  const ok2=base.kits[o];
  $('opp').innerHTML=S&&S.pool?`<span class="t">${who(o)}, noch nicht gesetzt:</span>`+ok2.map(t=>`<span style="display:inline-flex;align-items:center;gap:3px">${pic(t,o)}${unseen(S,o)[t]}</span>`).join('')+(pk?'':`<span class="t">(${left(S,o)} davon heute)</span>`):S?`<span class="t">${who(o)} hat noch:</span>`+(ok2.flatMap(t=>Array(base.hand[o][t]).fill(pic(t,o))).join('')||'keine Tiere'):'';
- $('undo').disabled=busy||!hist.length;$('undo').textContent=S&&big()?'↶':'Zug zurück';$('undo').setAttribute('aria-label','Zug zurück');
+ $('undo').disabled=busy||!hist.length;$('undo').textContent=kompakt()?'↶':'Zug zurück';$('undo').setAttribute('aria-label','Zug zurück');
  // Text und Aktion
  let m=note,act='';const nt=note?note+' ':'';
- if(scored){const g=base.days.at(-1);m=`${nt}Die Sonne geht unter. ${who(0)} ${vsAI()?'bekommst':'bekommt'} ${g[0]} Punkte, ${vsAI()?'der Computer':who(1)} ${g[1]}.`+A(S).map(a=>byTusk(base,a)?` ${AREA[a]}: Gleichstand, der Elefant entscheidet für ${wem(lead(base,a))}.`:'').join('')+A(S).map(a=>trost(base,a)?` ${AREA[a]}: Der Geier holt noch ${trost(base,a)} ${trost(base,a)===1?'Punkt':'Punkte'} für ${wem(1-lead(base,a))}.`:'').join('');act=`<button class="go" id="next">${base.round<2?'Nächster Tag':'Zum Ergebnis'}</button>`}
+ if(scored){const g=base.days.at(-1);m=`${nt}Die Sonne geht unter. ${who(0)} ${vsAI()?'bekommst':'bekommt'} ${g[0]} Punkte, ${vsAI()?'der Computer':who(1)} ${g[1]}.`+A(S).map(a=>byTusk(base,a)?` ${AREA[a]}: Gleichstand, der Elefant entscheidet für ${wem(lead(base,a))}.`:'').join('')+A(S).map(a=>trost(base,a)?` ${AREA[a]}: Der Geier holt noch ${trost(base,a)} ${trost(base,a)===1?'Punkt':'Punkte'} für ${wem(1-lead(base,a))}.`:'').join('');act=`<button class="go" id="next">${base.round<2?'Nächster Tag':S.wand?'Weiter':'Zum Ergebnis'}</button>`}
  else if(can&&rn){
   if(!pend)m=rt===10?`${nt}Guten Morgen${duo?', '+who(p):''}! Eines deiner Gnus darf ein Gebiet weiterziehen. Tippe auf ein Gnu.`:`${nt}${vsAI()?'Dein Gepard darf':`${who(p)}: Dein Gepard darf`} jetzt noch laufen. Tippe auf ihn.`;
   else if(pend.d<0)m=rt===10?'Wohin soll das Gnu ziehen?':'Wohin soll der Gepard laufen?';
@@ -294,7 +335,7 @@ function draw(){
    const tg=pend.need?targets(base,p,pend.t,pend.a):[];
    if(tg.length>1)act+=tg.map(t=>`<button data-v="${t}" style="${pend.v===t?'background:var(--sun)':''}">${NAME[t]} verjagen</button>`).join('');
    act+=`<button id="back">Zurück</button><button class="go" id="set" ${ready()?'':'disabled'}>Setzen</button>`}
-  if(sel>=0&&!pend&&!big())act='<button id="back">Anderes Tier</button>'}
+  if(sel>=0&&!pend&&!kompakt())act='<button id="back">Anderes Tier</button>'}
  if(pk){const sum=pk.n.reduce((a,b)=>a+b);
   if(pk.cover){m=`${nt}Jetzt wählt ${who(pk.p)}. ${who(1-pk.p)} schaut weg.`;act=`<button class="go" id="uncover">Ich bin ${who(pk.p)}</button>`}
   else{m=`${nt}Wähle geheim 5 Tiere für Tag ${S.round+1}.`;act=`<p style="flex:0 1 auto">${sum} von 5 gewählt</p><button class="go" id="picked" ${sum===5?'':'disabled'}>Fertig</button>`}}
@@ -302,7 +343,8 @@ function draw(){
  $('msg').textContent=m;$('act').innerHTML=act;$('panel').classList.toggle('acts',!!act&&!pk);save();
 }
 const wem=p=>vsAI()?(p?'den Computer':'dich'):who(p);
-const say=(p,m)=>`${who(p)} setzt ${ACC[m.t]} ${INTO[m.a]}${m.d>=0?` und verjagt ${ACC[m.v]} ${INTO[m.d]}`:''}.`;
+const stamp=(p,m)=>m.t===9&&m.v>=0&&S?.up&&S.up[p].h<HERDE&&S.c[p][m.a][9]<=HERDE-1?'★ Stampede! ':'';
+const say=(p,m)=>`${stamp(p,m)}${who(p)} setzt ${ACC[m.t]} ${INTO[m.a]}${m.d>=0?` und verjagt ${ACC[m.v]} ${INTO[m.d]}`:''}.`;
 const later=(f,ms)=>{const r=++run;busy=true;draw();setTimeout(()=>{if(r!==run)return;busy=false;f()},ms)};
 function startPick(){S.pick={p:0,n:zero(),cover:duo};busy=false;shown=false;if(vsAI())S={...setHand(S,1,pickHand(S,1,ai)),pick:S.pick};draw()}
 function donePick(){const{p,n}=S.pick;S=setHand(S,p,n);S.pick=duo&&p===0?{p:1,n:zero(),cover:true}:null;if(S.pick)draw();else step()}
@@ -341,7 +383,7 @@ function pickArea(a){if(!human())return;
 
 // Kampagne
 const STYLE=['Entdecker','Stratege'],unlocked=()=>LEVELS.length;
-function home(){$('resume').hidden=!S;$('pfs').innerHTML=PF.map((p,i)=>`<button data-i="${i}">${pic(LEVELS[Math.min(p.done,LEVELS.length-1)].t[0],2)}<span>${esc(p.name)}<small>${STYLE[p.style]}, ${p.done>=LEVELS.length?'alle Level geschafft':`Level ${p.done+1} von ${LEVELS.length}`}</small></span></button>`).join('')+(PF.length<4?`<button data-i="new"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 9v22M9 20h22" stroke="#2c1c10" stroke-width="5" stroke-linecap="round"/></svg><span>${PF.length?'Neuer Spielstand':'Kampagne beginnen'}<small>Level für Level neue Tiere kennenlernen</small></span></button>`:'')+(store?'':'<small>Dieser Browser speichert gerade nichts. Dein Fortschritt gilt nur, solange die Seite offen ist.</small>');open('dHome')}
+function home(){const w=WD.w,b=Math.max(...WD.best);$('wand').innerHTML=pic(0,2)+`<span>Die Große Wanderung<small>${w?`Weiter bei Etappe ${w.n+1}`:'Kurze Etappen, deine Herde wächst'}${b?`. Rekord: ${b} ${b===1?'Etappe':'Etappen'}`:''}</small></span>`;$('resume').hidden=!S;$('pfs').innerHTML=PF.map((p,i)=>`<button data-i="${i}">${pic(LEVELS[Math.min(p.done,LEVELS.length-1)].t[0],2)}<span>${esc(p.name)}<small>${STYLE[p.style]}, ${p.done>=LEVELS.length?'alle Level geschafft':`Level ${p.done+1} von ${LEVELS.length}`}</small></span></button>`).join('')+(PF.length<4?`<button data-i="new"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 9v22M9 20h22" stroke="#2c1c10" stroke-width="5" stroke-linecap="round"/></svg><span>${PF.length?'Neuer Spielstand':'Kampagne beginnen'}<small>Level für Level neue Tiere kennenlernen</small></span></button>`:'')+(store?'':'<small>Dieser Browser speichert gerade nichts. Dein Fortschritt gilt nur, solange die Seite offen ist.</small>');open('dHome')}
 let delAsk=false;
 function campaign(i){cur=i;delAsk=false;$('del').textContent='Spielstand löschen';const p=PF[i];$('t5').textContent=p.name;$('cstyle').textContent=`Du spielst als ${STYLE[p.style]}.`;
  $('lvls').innerHTML=LEVELS.map((l,k)=>`<button data-l="${k}" class="${k===p.done?'now':''}">${pic(l.t[0],2)}<span>Level ${k+1}: ${l.name}<small>${k<p.done?'Geschafft, noch einmal spielen':k===p.done?'Jetzt spielen':'Noch nicht geschafft'}</small></span></button>`).join('');open('dCamp')}
@@ -372,13 +414,44 @@ function free(){const rows=n=>kitRow(n+'h',[0,4,6],0)+kitRow(n+'z',[1,9,10],1)+k
 const gegner=()=>{const two=val('m')===3;$('glab').textContent=two?'Tiere von Rot':'Tiere des Computers';$('gart').hidden=two;$('gkit').hidden=!two&&val('ga')!==1};
 function zufall(c){const all=[];for(const h of c.map===1?[6]:[0,4,6])for(const z of[1,9,10])for(const j of[2,5,7])all.push([h,z,j]);const old=(c.kits[1]||[]).slice(0,3).join(),l=all.filter(k=>k.join()!==old),k=l[Math.random()*l.length|0];if(c.kits[0].length>3)k.push([3,8,11][Math.random()*3|0]);return k}
 const val=n=>{const e=document.querySelector(`[name=${n}]:checked`);return e?+e.value:null};
-function finish(){const[a,b]=S.sc,win=a>b,d=Math.abs(a-b);$('t3').textContent=a===b?'Unentschieden!':vsAI()?(win?'Du hast gewonnen!':'Der Computer hat gewonnen.'):`${who(win?0:1)} hat gewonnen!`;
+function finish(){if(S.wand)return etappeEnde();const[a,b]=S.sc,win=a>b,d=Math.abs(a-b);$('t3').textContent=a===b?'Unentschieden!':vsAI()?(win?'Du hast gewonnen!':'Der Computer hat gewonnen.'):`${who(win?0:1)} hat gewonnen!`;
  let t=d===0?'Gleich viele Punkte. Das schreit nach einer Entscheidung.':d<=3?`Nur ${d} ${d===1?'Punkt':'Punkte'} Unterschied, das war knapp.`:`Am Ende waren es ${d} Punkte Unterschied.`,g='Revanche!',o='Zur Startseite';
  if(camp!==null&&PF[cur]){const P=PF[cur],nw=win&&camp===P.done;if(nw)P.done++;const nx=LEVELS[camp+1];if(win){t+=nw?' '+LEVELS[camp].win:'';g=nx?`Weiter zu Level ${camp+2}`:'Noch einmal spielen'}else g='Noch einmal versuchen';o='Alle Level'}
  $('endp').textContent=t;$('again').textContent=g;$('other').textContent=o;
  $('days').innerHTML=`<tr><th></th><th>${who(0)}</th><th>${who(1)}</th></tr>`+S.days.map((g,i)=>`<tr><td>Tag ${i+1}</td><td>${g[0]}</td><td>${g[1]}</td></tr>`).join('')+`<tr><td>Gesamt</td><td>${a}</td><td>${b}</td></tr>`;
  const c=S.cfg,k=camp;$('again').onclick=()=>k!==null&&win&&LEVELS[k+1]?intro(k+1):begin(c);$('other').onclick=()=>k!==null&&PF[cur]?campaign(cur):home();
  S=null;scored=null;hist=[];save();open('dEnd')}
+
+// ---- Wanderung: Ablauf und Dialoge
+const WTXT=['Stärke 2. Lässt sich vom Löwen nicht verjagen und gewinnt bei Gleichstand.','Das erste zählt 1, jedes weitere im selben Gebiet 4.','Stärke 1. Verjagt beim Setzen ein leichtes Tier.','Stärke 1. Beschützt deine Tiere im Gebiet vor dem Verjagen.','Stärke 2. Sperrt das Gebiet für den nächsten Zug des Gegners.','Stärke 1. Läuft am Abend noch ein Gebiet weiter.','Am Wasser Stärke 3, an Land 0.','Stärke 2, nur am Wasser. Verjagt das nächste leichte Tier, das dorthin kommt.','Stärke 1, mit einem Löwen im Gebiet 3.','Stärke 2. Dein dritter im Gebiet verjagt ein Schwergewicht.','Stärke 2, überall und ohne Bedingung.','Stärke 1. Bringt die halben Punkte, wenn du das Gebiet verlierst.'];
+const HERZ=v=>`<svg viewBox="0 0 26 24" aria-hidden="true"><path d="M13 22C4 15 1 11 1 7a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 4-3 8-12 15z" fill="${v?'#d3452c':'none'}" stroke="${v?'#fff6e3':'#b98f5f'}" stroke-width="2"/></svg>`,STERN='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l5 11 12 1.500-9 8 2.500 12L20 29.500 9.500 35.500l2.500-12-9-8L15 14z" fill="#ffce3a" stroke="#2b1c12" stroke-width="2" stroke-linejoin="round"/></svg>';
+const KARTE=['Am Wasserloch','Am Fluss','Weite Savanne, die Reichweite zählt'],etp=n=>`${n} ${n===1?'Etappe':'Etappen'}`,vorn=k=>k.map(i=>`<span>★ ${PERK[i][0]}</span>`).join('');
+const herde=w=>arten(w.h).map(t=>`<span>${w.h[t]} × ${NAME[t]}</span>`).join('')+vorn(w.k);
+function pfad(n){const b=Math.floor(n/8)*8,pt=i=>[25+i*43,40+Math.sin(i*1.150)*13];let h='<path d="M'+[...Array(8)].map((_,i)=>pt(i).map(v=>v.toFixed(1)).join(' ')).join('L')+'" fill="none" stroke="#fff6e3" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"/>';
+ for(let i=0;i<8;i++){const[x,y]=pt(i),k=b+i,done=k<n;h+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="${i===7?15:12}" fill="${done?'#0f6b78':i===7?'#ffce3a':'#fff6e3'}" stroke="#2b1c12" stroke-width="${k===n?2.500:0}"/>`+(k===n?'<use href="#f-elephant" transform="translate(-1 9) scale(.3)"/>':done?'<path d="M-5 0l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>':`<text y="5">${k+1}</text>`)+'</g>'}$('trail').innerHTML=h;$('trail').setAttribute('aria-label',`Etappe ${n+1}`)}
+const zieh=w=>drawHand(w.h,5),reihe=(h,p)=>h.flatMap((n,t)=>Array(n).fill(pic(t,p))).join('');
+function lager(w){w.R=rivale(w);w.hand=zieh(w);w.mix=1+w.k.filter(i=>i===14).length;w.ph='stage'}
+function aufbruch(st){WD.st=st;WD.w={n:0,l:3,h:HERDE0.slice(),k:[],old:[],st,b0:WD.best[st]};lager(WD.w);if(S?.wand){S=null;run++;VW=null;busy=false;scored=null}save();rast()}
+// Zeigt, wo die Wanderung gerade steht
+function rast(){const w=WD.w;if(!w)return wahl();if(S?.wand)return open();if(w.ph==='loot')return belohnung();
+ const R=RIVAL[w.R.v];pfad(w.n);$('wherz').innerHTML=[0,1,2].map(i=>HERZ(i<w.l)).join('');$('wherz').setAttribute('aria-label',`${w.l} von 3 Herzen`);$('t9').textContent=R[0];$('wmap').textContent=`${w.msg?w.msg+' ':''}${KARTE[R[1]]}`;$('wopp').innerHTML=reihe(hand(R[2]),1);
+ $('wadv').innerHTML=w.R.k.length?[...new Set(w.R.k)].map(i=>`<b>★ ${PERK[i][0]}:</b> ${fremd(i,w.R.k.filter(x=>x===i).length)}`).join('<br>'):'Diese Rivalen haben keinen Vorteil.';
+ $('wme').innerHTML=reihe(w.hand,0);$('wvor').innerHTML=vorn(w.k);$('wmix').hidden=!w.mix;$('wmix').textContent=`Neu mischen (noch ${w.mix}×)`;open('dStage')}
+const fremd=(i,n)=>i===12?'+1 Stärke in jedem Wassergebiet, in dem sie stehen.':i===6?`Nilpferde +${n}: am Wasser ${3+n}, an Land ${n}.`:i===8?`Hyänen +${n}: Stärke ${1+n}, mit Löwe ${3+n}.`:i<11&&i!==1&&i!==9?`${['Elefanten','','Löwen','Erdmännchen','Nashörner','Geparden','','Krokodile','','','Gnus'][i]} mit Stärke ${BASE[i]+n}.`:['','Das erste Zebra in einem Gebiet zählt 3.'][i]||(i===9?'Schon ihr zweiter eigener Büffel im Gebiet verjagt dort ein Schwergewicht von dir.':'Geier holen bei einer Niederlage die vollen Punkte.');
+function wahl(){[0,1].forEach(i=>$('wr'+i).textContent=(i?'Die Rivalen spielen bald stark.':'Die Rivalen spielen leichter.')+(WD.best[i]?` Rekord: ${etp(WD.best[i])}`:''));$('ws'+WD.st).checked=true;open('dWand')}
+function losgehn(){const w=WD.w;run++;VW=null;duo=false;ai=WKI[w.st][Math.min(8,w.n)];camp=null;cur=-1;S=etappe(w.hand,w.k,w.R.v,w.R.k,Math.random()<.5?0:1);S.wand=1;S.cfg={};cfg=S.cfg;sel=-1;pend=last=scored=null;hist=[];busy=false;w.msg='';note=S.turn===0?'Du beginnst.':'Der Computer beginnt.';open();step();scrollTo(0,0)}
+function etappeEnde(){const w=WD.w,[a,b]=S.sc,sieg=a>b||(a===b&&w.k.includes(15));S=null;scored=null;hist=[];
+ if(sieg){w.n++;w.neu=w.b0>0&&w.n===w.b0+1;const mehr=w.n>WD.best[w.st];if(mehr)WD.best[w.st]=w.n;w.res=[a,b];w.loot=beute(w);w.ph='loot'}
+ else if(a===b){w.hand=zieh(w);w.msg=`${a} zu ${b}, unentschieden! Noch einmal, ohne ein Herz zu verlieren.`}
+ else{w.l--;w.msg=`${a} zu ${b} verloren. Neue Tiere, neuer Versuch!`;w.hand=zieh(w)}
+ if(!w.l)return schluss(w,a,b);save();draw();rast()}
+function belohnung(){const w=WD.w;$('t10').textContent=w.n===8?'Du hast die Große Wanderung geschafft!':`Etappe ${w.n} geschafft!`;$('wres').textContent=`${w.res[0]} zu ${w.res[1]}. `+(w.n===8?'Die Alten der Savanne verneigen sich. Ab hier zählt nur noch, wie weit du kommst.':w.neu?'Neuer Rekord! Jede weitere Etappe zählt.':WD.best[w.st]>w.n?`Noch ${etp(WD.best[w.st]-w.n)} bis zu deinem Rekord.`:'');
+ $('wloot').innerHTML=w.loot.map((x,i)=>`<button data-b="${i}">`+(x.t!==undefined?`${pic(x.t,0)}<span>${PACK[x.t]} × ${NAME[x.t]}<small>${WTXT[x.t]}</small></span>`:x.k!==undefined?`${PERK[x.k][2]<0?STERN:pic(PERK[x.k][2],0)}<span>★ ${PERK[x.k][0]}<small>${PERK[x.k][1]}</small></span>`:`${HERZ(1)}<span>Ein Herz<small>Du bekommst ein verlorenes Herz zurück.</small></span>`)+'</button>').join('');$('wherd').innerHTML=herde(w);open('dLoot')}
+function schluss(w,a,b){const r=WD.best[w.st];$('t11').textContent=w.n>=8?`Stark! ${etp(w.n)} geschafft.`:w.n?`${etp(w.n)} geschafft`:'Gleich noch einmal?';$('wend').textContent=`${RIVAL[w.R.v][0]} ${[2,8,9,10].includes(w.R.v)?'waren':'war'} diesmal stärker, ${b} zu ${a}. `+(w.n>w.b0?(w.b0?`Neuer Rekord! Vorher waren es ${etp(w.b0)}.`:'So weit ist noch keine deiner Herden gekommen.'):r-w.n===1?'Nur eine Etappe fehlte zu deinem Rekord!':r>w.n?`Dein Rekord: ${etp(r)}.`:r&&r===w.n?'Genau so weit wie dein Rekord!':'');$('wpar').innerHTML=arten(w.h).slice(0,6).map(t=>pic(t,0)).join('');$('wvor2').innerHTML=herde(w);WD.w=null;save();draw();open('dOver')}
+$('rvb').onclick=()=>{const w=WD.w;if(!w)return;$('t12').textContent=RIVAL[w.R.v][0];$('rtx').innerHTML=[...new Set(w.R.k)].map(i=>`<b>★ ${PERK[i][0]}:</b> ${fremd(i,w.R.k.filter(x=>x===i).length)}`).join('<br>');$('rme').innerHTML=w.k.length?'<b>Deine Vorteile</b><br>'+w.k.map(i=>`<b>★ ${PERK[i][0]}:</b> ${PERK[i][1]}`).join('<br>'):'Du hast noch keine Vorteile.';open('dRiv')};$('rok').onclick=()=>open();
+$('wand').onclick=()=>WD.w?rast():wahl();$('wneu').onclick=()=>aufbruch(val('ws'));$('wagain').onclick=()=>aufbruch(WD.st);$('wlos').onclick=losgehn;
+$('wmix').onclick=()=>{const w=WD.w;if(w.mix>0){w.mix--;w.hand=zieh(w);save();rast()}};
+$('wloot').onclick=e=>{const b=e.target.closest('[data-b]'),w=WD.w;if(!b||w?.ph!=='loot')return;nimm(w,w.loot[+b.dataset.b]);w.loot=null;w.msg='';lager(w);save();rast()};
 
 $('map').addEventListener('click',e=>{const g=e.target.closest('[data-a]');if(g)pickArea(+g.dataset.a)});
 $('map').addEventListener('keydown',e=>{const g=e.target.closest('[data-a]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickArea(+g.dataset.a)}});
@@ -412,12 +485,12 @@ $('start').onclick=()=>{const m=val('m'),u=unlocked(),me=[val('fh')??0,val('fz')
  try{localStorage.setItem('savanne-modus',m);localStorage.setItem('savanne-art',val('k'))}catch{}cur=-1;begin({rnd:!own,kits:own?[me,it]:[me],secret:val('k')===1,duo:m===3,ai:[0,1,3,0][m],map:u>=6?val('mp'):0})};
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('cancel',e=>{if(d.id!=='dHelp'&&(d.id!=='dHome'||!S)){e.preventDefault();if(d.id!=='dHome')home()}}));
 $('trio').innerHTML=[0,2,1].map(t=>pic(t,2)).join('');$('rules').innerHTML=LONG.map((r,t)=>`<div class="rule">${pic(t,2)}<span><b>${NAME[t]}</b>: ${r}</span></div>`).join('');
-try{const g=k=>localStorage.getItem(k),m=g('savanne-modus'),k=g('savanne-art');if(m&&$('m'+m))$('m'+m).checked=true;if(k&&$('k'+k))$('k'+k).checked=true;PF=JSON.parse(g('savanne-profile')||'[]')}catch{store=false}
+try{const g=k=>localStorage.getItem(k),m=g('savanne-modus'),k=g('savanne-art');if(m&&$('m'+m))$('m'+m).checked=true;if(k&&$('k'+k))$('k'+k).checked=true;PF=JSON.parse(g('savanne-profile')||'[]');WD=JSON.parse(g('savanne-wanderung')||'null')||WD}catch{store=false}
 ART.init($('map'));
 const load=d=>{({S,duo,ai,camp,last,scored,hist,note,cur}=d);cfg=S.cfg;busy=false};
-const boot=d=>{if(d&&d.PF&&d.PF.length>=PF.length)PF=d.PF;let g=d&&d.v===6&&d.S?d:null;if(!g)try{const x=JSON.parse(localStorage.getItem('savanne-partie')||'null');if(x&&x.v===6&&x.S)g=x}catch{}
+const boot=d=>{if(d&&d.PF&&d.PF.length>=PF.length)PF=d.PF;if(d&&d.WD&&!WD.w&&!Math.max(...WD.best))WD=d.WD;let g=d&&d.v===6&&d.S?d:null;if(!g)try{const x=JSON.parse(localStorage.getItem('savanne-partie')||'null');if(x&&x.v===6&&x.S)g=x}catch{}
  if(g){load(g);if(scored||S.pick)draw();else if(S.run)runs();else step();if(!d||!d.S)home()}else{draw();$('msg').textContent='';home()}};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({...snap(),PF}));hot?.ready?hot.ready(boot):boot(hot?.data??{});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({...snap(),PF,WD}));hot?.ready?hot.ready(boot):boot(hot?.data??{});
 }
 </script><script>if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body></html>
