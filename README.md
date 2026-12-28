@@ -32,7 +32,7 @@ In den ersten vier Leveln sieht jeder die Tiere des anderen. Ab Level 5 wählt j
 
 ### Die Große Wanderung
 
-Jede Etappe dauert nur einen Tag. Aus deiner Herde kommen zufällig fünf Tiere mit, und einmal darfst du neu mischen. Nach einem Sieg wählst du eine von drei Belohnungen: neue Tiere, einen Vorteil oder ein verlorenes Herz. Eine Niederlage kostet eines von drei Herzen, ein Unentschieden wird wiederholt.
+Jede Etappe dauert nur einen Tag. Aus deiner Herde kommen zufällig fünf Tiere mit, und einmal darfst du neu mischen. Zebras kommen dabei nie allein: Es sind mindestens zwei oder keins. Nach einem Sieg wählst du eine von drei Belohnungen: neue Tiere, einen Vorteil oder ein verlorenes Herz. Eine Niederlage kostet eines von drei Herzen, ein Unentschieden wird wiederholt.
 
 Ab Etappe 5 haben auch die Rivalen Vorteile. Das rote Schild über der Karte zeigt, welche. In Etappe 8 warten die Alten der Savanne, danach geht es endlos weiter.
 
