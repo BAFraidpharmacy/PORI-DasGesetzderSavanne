@@ -5,14 +5,15 @@ Ein Strategiespiel für den Browser. Zwölf afrikanische Wildtiere kämpfen um d
 <p>
 <img src="docs/start.png" width="260" alt="Startbildschirm mit Kampagne und freiem Spiel">
 <img src="docs/spiel.png" width="260" alt="Laufende Partie auf der Karte mit sieben Gebieten">
+<img src="docs/weite-savanne.png" width="260" alt="Level 11 auf der großen Karte mit zwölf Gebieten">
 </p>
 
 ## Spielen
 
 Du brauchst nur einen Browser auf Handy, Tablet oder Computer.
 
-- **Kampagne:** zehn Level, als Entdecker (leicht) oder Stratege (wird immer schwerer)
-- **Freies Spiel:** alle Tiere und beide Karten, gegen den Computer oder zu zweit an einem Gerät
+- **Kampagne:** elf Level, als Entdecker (leicht) oder Stratege (wird immer schwerer)
+- **Freies Spiel:** alle Tiere und alle drei Karten, gegen den Computer oder zu zweit an einem Gerät
 
 Auf dem iPhone oder iPad legst du das Spiel in Safari über „Teilen“ und „Zum Home-Bildschirm“ als App ab, auf Android in Chrome über das Menü und „Zum Startbildschirm hinzufügen“. Nach dem ersten Öffnen läuft es auch ohne Internet.
 
@@ -26,6 +27,10 @@ Auf dem iPhone oder iPad legst du das Spiel in Safari über „Teilen“ und „
 In den ersten vier Leveln sieht jeder die Tiere des anderen. Ab Level 5 wählt jeder morgens heimlich fünf Tiere aus einem Vorrat von 18.
 
 „Verjagen“ heißt: Ein gegnerisches Tier muss in ein Nachbargebiet umziehen. Kein Tier stirbt.
+
+### Die weite Savanne
+
+Auf der großen Karte mit zwölf Gebieten zählt die Reichweite. In die zwei Startgebiete am eigenen Rand darf man immer setzen. Sonst zählt der Abstand zum nächsten eigenen Tier: Das Zebra kommt 2 Gebiete weit, der Gepard 3, alle anderen 1. Das Krokodil darf immer in den Fluss, der Geier überallhin.
 
 ### Die zwölf Tiere
 
@@ -74,4 +79,4 @@ Spielstände liegen nur im Browser des jeweiligen Geräts. Das Spiel sendet kein
 
 ## Stand
 
-Prototyp. Alle zwölf Tiere und zehn Level sind spielbar. Geplant sind eine große Karte, auf der die Reichweite der Tiere zählt, und ein Finale.
+Prototyp. Alle zwölf Tiere, drei Karten und elf Level sind spielbar. Geplant ist ein Finale.

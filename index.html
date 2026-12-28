@@ -37,11 +37,12 @@ button:focus-visible,g[role=button]:focus-visible{outline:3px solid var(--ink);o
 .hx{cursor:pointer}.hx.no{cursor:default}.hx:focus{outline:none}
 .hx polygon{fill:#fff;fill-opacity:0;stroke:none;stroke-width:3;stroke-linejoin:round}
 .hx.can polygon{stroke:#fffbe9;fill-opacity:.12}.hx.last polygon{stroke:#fffbe9;stroke-dasharray:8 6}.hx.hit polygon{stroke:var(--sun);stroke-width:4.500;fill:var(--sun);fill-opacity:.22}.hx.shut polygon{fill:#2b1c12;fill-opacity:.42}.hx.w0 polygon{fill:var(--p0);fill-opacity:.4}.hx.w1 polygon{fill:var(--p1);fill-opacity:.4}
+.hx.far polygon{fill:#2b1c12;fill-opacity:.4}
 .hx:focus-visible polygon{stroke:var(--ink);stroke-width:5}
 .pulse{animation:pu .8s ease-in-out infinite alternate}@keyframes pu{to{opacity:.5}}
 .pop{animation:po .45s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:center}@keyframes po{from{transform:scale(0);opacity:0}}
 </style>
-<div id="stage"><svg id="map" viewBox="0 0 390 450" role="group" aria-label="Spielkarte mit sieben Gebieten"></svg>
+<div id="stage"><svg id="map" viewBox="0 0 390 450" role="group" aria-label="Spielkarte"></svg>
 <div class="sc" id="s0"><b>0</b><span></span></div><div id="day"></div><div class="sc" id="s1"><b>0</b><span></span></div></div>
 <style>
 #panel{position:relative;z-index:3;background:var(--ground);border-radius:24px 24px 0 0;margin-top:-20px;box-shadow:0 -8px 24px #3a1c0a2e;padding:10px 0 20px}
@@ -60,6 +61,22 @@ button:focus-visible,g[role=button]:focus-visible{outline:3px solid var(--ink);o
 #opp{flex-wrap:wrap;display:flex;gap:6px;align-items:center;justify-content:center;padding:10px 14px 4px;font-size:14px}
 #opp svg{width:34px;height:31px}
 #bar{display:flex;gap:8px;justify-content:center;padding:8px 12px}#bar button{font-size:15px;background:var(--soft)}
+/* Weite Savanne: Karte und Bedienung passen zusammen auf einen Handy-Bildschirm */
+.big #map{max-height:max(340px,calc(100dvh - 176px))}
+.big #panel{position:sticky;bottom:0;padding:4px 0 max(6px,env(safe-area-inset-bottom))}
+.big #msg{min-height:44px;padding:2px 14px;font-size:15px;line-height:1.25}
+.big #act{min-height:0;padding:0 12px}
+.big #act:not(:empty){min-height:50px}.big #panel.acts #act{min-height:92px}.big #panel.acts #hand{display:none}
+.big #hand.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:4px 8px}.big #hand{padding:4px 8px}
+.big #hand>button,.big #hand.four>button{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:0;padding:4px 0;font-size:12.500px;min-height:84px;border-radius:14px}
+.big #hand svg,.big #hand.four svg{width:50px;height:42px;grid-row:auto}.big #hand small{font-size:12px}
+.big #hand.four .pk{grid-template-columns:minmax(0,1fr);padding:4px 0;font-size:12.500px;gap:0}.big #hand.four .pk svg{grid-row:auto}.big #hand .pk small{font-size:12px}
+.big #hand .pk b{width:16px}.big #hand .pk button{width:32px;height:44px;border-radius:11px}
+.big #hand .bk{height:84px}
+.big #panel{display:grid;grid-template-columns:minmax(0,1fr) auto;max-width:none}.big #msg,.big #act,.big #hand{grid-column:1/-1;width:100%}
+.big #opp{padding:0 0 0 12px;margin:0;font-size:13px;gap:3px;justify-content:flex-start;flex-wrap:nowrap}.big #opp svg{width:26px;height:23px}.big #opp>.t{display:none}
+.big #bar{padding:0 8px 0 4px;margin:0;gap:4px}.big #bar button{font-size:14px;padding:4px 10px;min-width:44px;background:none}
+@media(min-width:600px){.big #panel{grid-template-columns:1fr minmax(0,280px) auto 1fr}.big #opp{grid-column:2}.big #bar{grid-column:3}}
 </style>
 <div id="panel"><div id="msg" role="status" aria-live="polite"></div><div id="act"></div><div id="hand"></div><div id="opp"></div>
 <div id="bar"><button id="undo">Zug zurück</button><button id="help">Regeln</button><button id="menu">Menü</button></div></div>
@@ -117,7 +134,7 @@ dialog .go{width:100%;min-height:52px;font-size:18px;margin-top:6px}
 <label><input type="radio" name="m" id="m0" value="0">Computer, leicht</label><label><input type="radio" name="m" id="m1" value="1" checked>Computer, mittel</label><label><input type="radio" name="m" id="m2" value="2">Computer, schwer</label><label><input type="radio" name="m" id="m3" value="3">Zu zweit, ein Gerät</label></fieldset>
 <fieldset id="kind"><legend>Welche Spielart?</legend>
 <label><input type="radio" name="k" id="k0" value="0" checked><span>Offen<small>Jeden Tag dieselben 5 Tiere.</small></span></label><label><input type="radio" name="k" id="k1" value="1"><span>Geheime Wahl<small>Du wählst jeden Tag 5 Tiere aus deinem Vorrat.</small></span></label></fieldset>
-<fieldset id="fmap" hidden><legend>Auf welcher Karte?</legend><div class="kit"><label><input type="radio" name="mp" id="mp0" value="0" checked>Am Wasserloch</label><label><input type="radio" name="mp" id="mp1" value="1">Am Fluss</label></div></fieldset><div id="fkit"></div><fieldset id="fgeg"><legend id="glab">Tiere des Computers</legend><div class="kit" id="gart"><label><input type="radio" name="ga" id="ga0" value="0" checked>Zufällig</label><label><input type="radio" name="ga" id="ga1" value="1">Selbst wählen</label></div><div id="gkit"></div></fieldset><p id="fnote" class="dim"></p>
+<fieldset id="fmap" hidden><legend>Auf welcher Karte?</legend><div class="kit"><label><input type="radio" name="mp" id="mp0" value="0" checked>Am Wasserloch</label><label><input type="radio" name="mp" id="mp1" value="1">Am Fluss</label><label style="grid-column:1/-1"><input type="radio" name="mp" id="mp2" value="2">Weite Savanne, 12 Gebiete mit Reichweite</label></div></fieldset><div id="fkit"></div><fieldset id="fgeg"><legend id="glab">Tiere des Computers</legend><div class="kit" id="gart"><label><input type="radio" name="ga" id="ga0" value="0" checked>Zufällig</label><label><input type="radio" name="ga" id="ga1" value="1">Selbst wählen</label></div><div id="gkit"></div></fieldset><p id="fnote" class="dim"></p>
 <button class="go" id="start">Los geht’s</button><button class="lnk home">Zurück</button></dialog>
 
 <dialog id="dHelp" aria-labelledby="t2"><h2 id="t2">So wird gespielt</h2>
@@ -126,6 +143,7 @@ dialog .go{width:100%;min-height:52px;font-size:18px;margin-top:6px}
 <p><b>Verjagen:</b> Das Tier zieht in ein Nachbargebiet. Wohin, bestimmt der Verjagende. Die Schwergewichte Elefant, Nashorn und Nilpferd weichen nur einer Büffelherde.</p>
 <p><b>Gelbes Ausrufezeichen:</b> Dieses Tier hat seine Fähigkeit noch. Ein Gepard kann noch laufen, ein Krokodil liegt noch auf der Lauer.</p>
 <p><b>Geheime Wahl:</b> Jeder hat einen Vorrat von 18 Tieren für die ganze Partie. Jeden Tag wählst du verdeckt 5 davon, 3 bleiben am Ende übrig. Der Gegner sieht nur, was schon auf der Karte steht.</p>
+<p><b>Reichweite:</b> Sie zählt nur in der weiten Savanne. Du setzt in deine Startgebiete oder neben eines deiner Tiere. Das Zebra kommt zwei Gebiete weit, der Gepard drei. Das Krokodil darf immer in den Fluss und der Geier überallhin.</p>
 <p>Am nächsten Tag beginnt, wer vorne liegt. So hat der andere den letzten Zug.</p>
 <button class="go" id="closeHelp">Verstanden</button></dialog>
 
@@ -135,11 +153,17 @@ dialog .go{width:100%;min-height:52px;font-size:18px;margin-top:6px}
 // 0 Elefant, 1 Zebra, 2 Löwe, 3 Erdmännchen, 4 Nashorn, 5 Gepard, 6 Nilpferd, 7 Krokodil, 8 Hyäne, 9 Büffel, 10 Gnu, 11 Geier. Werte hier ändern:
 const N=12,BASE=[2,0,1,1,2,1,0,2,1,2,2,1],HEAVY=[1,0,0,0,1,0,1,0,0,0,0,0],GROUP=[0,1,2,3,0,2,0,2,3,1,1,3],LACH=2,HERDE=3,HIPPO=3,ZEBRA=[1,4],DAY3=[2,2,1],DAY4=[1,2,1,1],POOL3=[5,8,5],POOL4=[5,6,4,3];
 // Karten: Punkte und Wasser je Gebiet (Mitte, dann im Uhrzeigersinn ab oben links)
-const MAPS=[{val:[4,3,2,3,3,2,2],wet:[1,0,0,1,0,0,0]},{val:[4,3,2,3,3,2,3],wet:[1,1,0,0,1,0,0]}],V=s=>MAPS[s.map||0].val,wet=(s,a)=>MAPS[s.map||0].wet[a]===1,A7=[0,1,2,3,4,5,6];
-const NB=[[1,2,3,4,5,6]];for(let i=1;i<7;i++)NB[i]=[0,i%6+1,(i+4)%6+1];
+const MAPS=[{val:[4,3,2,3,3,2,2],wet:[1,0,0,1,0,0,0]},{val:[4,3,2,3,3,2,3],wet:[1,1,0,0,1,0,0]},
+ // Weite Savanne: fünf Reihen (2-3-2-3-2), punktsymmetrisch. home = Startgebiete von Spieler 0 (unten) und 1 (oben)
+ {val:[2,2,3,2,3,4,4,3,2,3,2,2],wet:[0,0,0,0,0,1,1,0,0,0,0,0],home:[[10,11],[0,1]],xy:[[-1,0],[1,0],[-2,1],[0,1],[2,1],[-1,2],[1,2],[-2,3],[0,3],[2,3],[-1,4],[1,4]]}],V=s=>MAPS[s.map||0].val,wet=(s,a)=>MAPS[s.map||0].wet[a]===1,AR=MAPS.map(m=>m.val.map((_,i)=>i)),A=s=>AR[s.map||0];
+// Reichweite auf der großen Karte: so viele Gebiete weit weg vom nächsten eigenen Tier
+const RANGE=[1,2,1,1,1,3,1,99,1,1,1,99];
+const ring=[[1,2,3,4,5,6]];for(let i=1;i<7;i++)ring[i]=[0,i%6+1,(i+4)%6+1];
+const NBS=MAPS.map(m=>m.xy?m.xy.map(([x,y])=>m.xy.flatMap(([u,v],i)=>Math.abs(x-u)===(y===v?2:1)&&Math.abs(y-v)<2?[i]:[])):ring),nb=(s,a)=>NBS[s.map||0][a];
+const DIST=NBS.map(n=>n.map((_,a)=>{const d=n.map(()=>99);d[a]=0;for(const l=[a];l.length;){const x=l.shift();for(const y of n[x])if(d[y]>90){d[y]=d[x]+1;l.push(y)}}return d}));
 const zero=()=>Array(N).fill(0),amount=(kit,three,four)=>{const h=zero();kit.forEach(t=>h[t]=(kit.length>3?four:three)[GROUP[t]]);return h};
 const fresh=(kits,secret,map=0)=>({map,kits,snap:null,day:kits.map(k=>amount(k,DAY3,DAY4)),pool:secret?kits.map(k=>amount(k,POOL3,POOL4)):null,pick:null,run:null,
- c:[0,1].map(()=>A7.map(zero)),gf:[0,1].map(()=>A7.map(()=>0)),trap:[0,1].map(()=>A7.map(()=>0)),gw:[0,1].map(()=>A7.map(()=>0)),rt:5,blk:[-1,-1],hand:secret?[zero(),zero()]:kits.map(k=>amount(k,DAY3,DAY4)),sc:[0,0],round:0,turn:0,starter:0,days:[]});
+ c:[0,1].map(()=>AR[map].map(zero)),gf:[0,1].map(()=>AR[map].map(()=>0)),trap:[0,1].map(()=>AR[map].map(()=>0)),gw:[0,1].map(()=>AR[map].map(()=>0)),rt:5,blk:[-1,-1],hand:secret?[zero(),zero()]:kits.map(k=>amount(k,DAY3,DAY4)),sc:[0,0],round:0,turn:0,starter:0,days:[]});
 const copy=s=>({...s,c:s.c.map(p=>p.map(a=>a.slice())),gf:s.gf.map(g=>g.slice()),trap:s.trap.map(g=>g.slice()),gw:s.gw.map(g=>g.slice()),blk:s.blk.slice(),hand:s.hand.map(h=>h.slice()),sc:s.sc.slice(),days:s.days.slice()});
 const herd=n=>n?ZEBRA[0]+ZEBRA[1]*(n-1):0;
 const str=(s,p,a)=>{const c=s.c[p][a];let x=herd(c[1]);for(let t=0;t<N;t++)x+=c[t]*BASE[t];if(c[6]&&wet(s,a))x+=c[6]*HIPPO;if(c[8]&&(c[2]||s.c[1-p][a][2]))x+=c[8]*LACH;return x};
@@ -152,21 +176,24 @@ const wants=(s,p,t,a)=>t===2?chase(s,p,a):t===9&&s.c[p][a][9]>=HERDE-1?heavies(s
 // Schnappt ein gegnerisches Krokodil zu, wenn p hier t setzt?
 const springs=(s,p,t,a)=>s.trap[1-p][a]>0&&!HEAVY[t]&&!guarded(s,p,a);
 function apply(s,p,m){s=copy(s);const o=1-p;s.hand[p][m.t]--;
- if(springs(s,p,m.t,m.a)){s.trap[o][m.a]--;s.blk[p]=-1;let d=m.x;if(d===undefined){let b=-1e9;for(const q of NB[m.a]){s.c[p][q][m.t]++;const e=ev(s)*(o?-1:1);s.c[p][q][m.t]--;if(e>b)b=e,d=q}}s.c[p][d][m.t]++;if(m.t===5)s.gf[p][d]++;s.caught={a:m.a,d,t:m.t};return s}
+ if(springs(s,p,m.t,m.a)){s.trap[o][m.a]--;s.blk[p]=-1;let d=m.x;if(d===undefined){let b=-1e9;for(const q of nb(s,m.a)){s.c[p][q][m.t]++;const e=ev(s)*(o?-1:1);s.c[p][q][m.t]--;if(e>b)b=e,d=q}}s.c[p][d][m.t]++;if(m.t===5)s.gf[p][d]++;s.caught={a:m.a,d,t:m.t};return s}
  s.caught=null;if(m.t===7)s.trap[p][m.a]++;s.c[p][m.a][m.t]++;s.blk[p]=-1;if(m.t===5)s.gf[p][m.a]++;if(m.t===4)s.blk[o]=m.a;
  if(m.d>=0){s.c[o][m.a][m.v]--;s.c[o][m.d][m.v]++;if(m.v===5&&s.gf[o][m.a]){s.gf[o][m.a]--;s.gf[o][m.d]++}if(m.v===7&&s.trap[o][m.a])s.trap[o][m.a]--}return s}
-function moves(s,p){const o=[];for(let t=0;t<N;t++)if(s.hand[p][t])for(let a=0;a<7;a++){if(s.blk[p]===a||(t===7&&!wet(s,a)))continue;const g=targets(s,p,t,a);if(g.length)for(const v of g)for(const d of NB[a])o.push({t,a,v,d});else o.push({t,a,v:-1,d:-1})}return o}
+// Darf p Tier t in Gebiet a setzen? Sperre, Wasser und auf der großen Karte die Reichweite
+function reach(s,p,t,a){const h=MAPS[s.map||0].home;if(!h||RANGE[t]>90||h[p].includes(a))return true;const d=DIST[s.map][a],c=s.c[p],r=RANGE[t];for(let b=0;b<d.length;b++)if(d[b]<=r)for(let k=0;k<N;k++)if(c[b][k])return true;return false}
+const may=(s,p,t,a)=>s.blk[p]!==a&&(t!==7||wet(s,a))&&reach(s,p,t,a);
+function moves(s,p){const o=[];for(let t=0;t<N;t++)if(s.hand[p][t])for(const a of A(s)){if(!may(s,p,t,a))continue;const g=targets(s,p,t,a);if(g.length)for(const v of g)for(const d of nb(s,a))o.push({t,a,v,d});else o.push({t,a,v:-1,d:-1})}return o}
 // Laufen: Geparden vor der Wertung (t=5, Vorrat gf), Gnus am Morgen danach (t=10, Vorrat gw)
 const legs=(s,p,t)=>(t===10?s.gw:s.gf)[p];
-function runTo(s,p,a,d,t=5){s=copy(s);s.c[p][a][t]--;s.c[p][d][t]++;if(t===10)s.gw[p]=A7.map(()=>0);else s.gf[p][a]--;return s}
+function runTo(s,p,a,d,t=5){s=copy(s);s.c[p][a][t]--;s.c[p][d][t]++;if(t===10)s.gw[p]=A(s).map(()=>0);else s.gf[p][a]--;return s}
 const canRun=(s,p,t=5)=>legs(s,p,t).some(n=>n>0);
-function bestRun(s,p,t=5){const g=p?-1:1;let b=ev(s)*g+.5,r=null;for(let a=0;a<7;a++)if(legs(s,p,t)[a])for(const d of NB[a]){const e=ev(runTo(s,p,a,d,t))*g;if(e>b)b=e,r={a,d}}return r}
+function bestRun(s,p,t=5){const g=p?-1:1;let b=ev(s)*g+.5,r=null;for(const a of A(s))if(legs(s,p,t)[a])for(const d of nb(s,a)){const e=ev(runTo(s,p,a,d,t))*g;if(e>b)b=e,r={a,d}}return r}
 function autoRun(s,t=5){for(const p of[s.starter,1-s.starter]){let r;while(canRun(s,p,t)&&(r=bestRun(s,p,t)))s=runTo(s,p,r.a,r.d,t)}return s}
 // Trostpunkte: Der Geier bringt dem Verlierer eines Gebiets die Hälfte, aufgerundet
 const trost=(s,a)=>{const l=lead(s,a);return l>=0&&s.c[1-l][a][11]?Math.ceil(V(s)[a]/2):0};
-function score(s){s=copy(s);const w=A7.map(a=>lead(s,a)),g=[0,0];w.forEach((p,a)=>{if(p>=0){g[p]+=V(s)[a];g[1-p]+=trost(s,a)}});s.sc[0]+=g[0];s.sc[1]+=g[1];s.days.push(g);return[s,w]}
+function score(s){s=copy(s);const w=A(s).map(a=>lead(s,a)),g=[0,0];w.forEach((p,a)=>{if(p>=0){g[p]+=V(s)[a];g[1-p]+=trost(s,a)}});s.sc[0]+=g[0];s.sc[1]+=g[1];s.days.push(g);return[s,w]}
 function nextDay(s){s=copy(s);s.round++;s.blk=[-1,-1];s.rt=5;s.gw=s.c.map(p=>p.map(a=>a[10]));s.hand=s.pool?[zero(),zero()]:s.day.map(h=>h.slice());s.starter=s.sc[0]>s.sc[1]?0:s.sc[1]>s.sc[0]?1:Math.random()<.5?0:1;s.turn=s.starter;return s}
-function ev(s,done){const VAL=V(s);let e=s.sc[0]-s.sc[1];const f=2-s.round;for(let a=0;a<7;a++){const m=str(s,0,a)-str(s,1,a),l=lead(s,a);const w=l<0?0:VAL[a]-(s.c[1-l][a][11]?Math.ceil(VAL[a]/2):0);if(!done)e+=(l===1?-w:w)+.03*m;const k=m||(l===0?.25:l===1?-.25:0);e+=f*(l<0?VAL[a]:w)*.8*k/(1.5+Math.abs(k))}return e}
+function ev(s,done){const VAL=V(s);let e=s.sc[0]-s.sc[1];const f=2-s.round;for(const a of A(s)){const m=str(s,0,a)-str(s,1,a),l=lead(s,a);const w=l<0?0:VAL[a]-(s.c[1-l][a][11]?Math.ceil(VAL[a]/2):0);if(!done)e+=(l===1?-w:w)+.03*m;const k=m||(l===0?.25:l===1?-.25:0);e+=f*(l<0?VAL[a]:w)*.8*k/(1.5+Math.abs(k))}return e}
 function roll(s,p){while(left(s,p)){const v=moves(s,p),g=p?-1:1;let b=-1e9,n=null;for(let k=0;k<Math.min(7,v.length);k++){const q=apply(s,p,v[Math.random()*v.length|0]),e=ev(q)*g;if(e>b)b=e,n=q}s=n;p=1-p}const[q]=score(autoRun(s));if(s.round===2){const d=q.sc[0]-q.sc[1];return d+8*Math.sign(d)}return ev(q,true)}
 // Geheime Wahl: unseen = was der Gegner höchstens haben kann (Hand und Vorrat zusammen)
 const unseen=(s,p)=>s.hand[p].map((n,t)=>n+s.pool[p][t]);
@@ -186,8 +213,9 @@ const LEVELS=[
  {t:[8],name:'Die Hyäne',kits:[[0,1,2,8],[0,1,2,3]],secret:true,choose:[[0,4]],rule:'Sie lacht zuletzt: Allein hat die Hyäne nur Stärke 1. Steht aber ein Löwe im selben Gebiet, hat sie Stärke 3. Es ist egal, wem der Löwe gehört.',cap:'Der Löwe kommt dazu. Aus 1 wird 4: Löwe 1 und Hyäne 3.',win:'Die Hyäne kennst du jetzt.'},
  {t:[9],name:'Der Büffel',kits:[[6,9,2,3],[6,1,2,8]],secret:true,map:1,choose:[[6,0,4],[3,8]],rule:'Stark in der Herde: Jeder Büffel hat Stärke 2. Setzt du den dritten Büffel in ein Gebiet, verjagt die Herde dort ein Schwergewicht. Jeder weitere Büffel im selben Gebiet auch. Das kann sonst kein Tier.',cap:'Der dritte Büffel kommt, und das Nilpferd muss weichen.',win:'Den Büffel kennst du jetzt.'},
  {t:[10],name:'Das Gnu',kits:[[0,10,2,3],[0,1,2,8]],secret:true,choose:[[0,4],[2,5],[3,8]],rule:'Immer auf Wanderschaft: Das Gnu hat Stärke 2. Jeden Morgen nach einer Wertung darf eines deiner Gnus ein Gebiet weiterziehen, noch bevor du neue Tiere auswählst.',cap:'Abends holt das Gnu Punkte am Fluss, morgens zieht es weiter ans Wasserloch.',win:'Das Gnu kennst du jetzt.'},
- {t:[11],name:'Der Geier',kits:[[0,1,2,11],[4,9,2,3]],secret:true,choose:[[0,4],[1,9,10],[2,5,7]],rule:'Er gewinnt, wenn andere kämpfen: Der Geier hat nur Stärke 1. Verlierst du ein Gebiet, in dem dein Geier sitzt, bekommst du trotzdem die Hälfte der Punkte, aufgerundet. Mehrere Geier im selben Gebiet bringen nicht mehr als einer. Bei Gleichstand gehen auch Geier leer aus.',cap:'Du verlierst den Fluss, aber dein Geier holt noch 2 Punkte.',win:'Jetzt kennst du alle zwölf Tiere.'}];
-const AI=[[4,4,0,0,0,0,0,0,0,0],[1,1,2,3,3,3,3,3,3,3]];
+ {t:[11],name:'Der Geier',kits:[[0,1,2,11],[4,9,2,3]],secret:true,choose:[[0,4],[1,9,10],[2,5,7]],rule:'Er gewinnt, wenn andere kämpfen: Der Geier hat nur Stärke 1. Verlierst du ein Gebiet, in dem dein Geier sitzt, bekommst du trotzdem die Hälfte der Punkte, aufgerundet. Mehrere Geier im selben Gebiet bringen nicht mehr als einer. Bei Gleichstand gehen auch Geier leer aus.',cap:'Du verlierst den Fluss, aber dein Geier holt noch 2 Punkte.',win:'Jetzt kennst du alle zwölf Tiere.'},
+ {t:[98],name:'Die weite Savanne',kits:[[0,1,5,11],[0,1,2,3]],secret:true,map:2,choose:[[0,4,6],[1,9,10],[5,2,7],[11,3,8]],rule:'Eine große Karte mit zwölf Gebieten, und jetzt zählt der Weg: Du beginnst unten, der Computer oben. Setzen darfst du nur in deine Startgebiete oder neben eines deiner Tiere. Das Zebra kommt zwei Gebiete weit, der Gepard drei. Das Krokodil darf immer in den Fluss und der Geier überallhin.',cap:'So weit kommst du vom Elefanten aus: Dunkel erreicht jedes Tier, heller nur Zebra und Gepard, ganz hell nur der Gepard.',win:'Die weite Savanne gehört dir.'}];
+const AI=[[4,4,0,0,0,0,0,0,0,0,0],[1,1,2,3,3,3,3,3,3,3,3]];
 </script>
 <script>
 {
@@ -195,7 +223,8 @@ const $=i=>document.getElementById(i),esc=x=>String(x).replace(/[&<>"']/g,c=>'&#
 const NAME=['Elefant','Zebra','Löwe','Erdmännchen','Nashorn','Gepard','Nilpferd','Krokodil','Hyäne','Büffel','Gnu','Geier'],ACC=['einen Elefanten','ein Zebra','einen Löwen','ein Erdmännchen','ein Nashorn','einen Geparden','ein Nilpferd','ein Krokodil','eine Hyäne','einen Büffel','ein Gnu','einen Geier'],DEM=['dem Elefanten','dem Zebra','dem Löwen','dem Erdmännchen','dem Nashorn','dem Geparden','dem Nilpferd','dem Krokodil','der Hyäne','dem Büffel','dem Gnu','dem Geier'],NOM=['der Elefant','das Zebra','der Löwe','das Erdmännchen','das Nashorn','der Gepard','das Nilpferd','das Krokodil','die Hyäne','der Büffel','das Gnu','der Geier'];
 const SHORT=['Stärke 2, bleibt immer','jedes weitere +4','verjagt ein Tier','hält Wache','sperrt das Gebiet','läuft am Abend','am Wasser 3, sonst 0','lauert am Wasser','mit Löwe Stärke 3','zu dritt gegen Schwere','zieht am Morgen','halbe Punkte bei Niederlage'];
 const LONG=['Stärke 2. Schwergewicht. Bei Gleichstand gewinnst du, wenn nur du dort einen Elefanten hast.','Das erste Zebra in einem Gebiet zählt 1, jedes weitere 4. Zwei zählen also 5, drei zählen 9.','Stärke 1. Verjagt beim Setzen ein gegnerisches Tier.','Stärke 1. Solange es da ist, kann in diesem Gebiet keines deiner Tiere verjagt werden.','Stärke 2. Der Gegner darf in seinem nächsten Zug nicht in dieses Gebiet setzen. Schwergewicht.','Stärke 1. Darf einmal pro Partie direkt vor Sonnenuntergang ein Gebiet weiterlaufen.','Am Wasser Stärke 3, an Land 0. Schwergewicht.','Stärke 2. Darf nur ans Wasser. Verjagt einmal das nächste gegnerische Tier, das dorthin gesetzt wird. Schwergewichte und bewachte Tiere lassen sich davon nicht stören.','Stärke 1, aber 3, wenn ein Löwe im selben Gebiet ist. Es ist egal, wem der Löwe gehört.','Stärke 2. Ab dem dritten eigenen Büffel im Gebiet verjagt jeder neu gesetzte Büffel dort ein gegnerisches Schwergewicht.','Stärke 2. Jeden Morgen nach einer Wertung darf eines deiner Gnus ein Gebiet weiterziehen.','Stärke 1. Verlierst du das Gebiet, bekommst du trotzdem die Hälfte der Punkte, aufgerundet.'];
-const AREAS=[['Wasserloch','Felsen','Akazien','Fluss','Hügel','Busch','Grasland'],['Furt','Quelle','Akazien','Steppe','Sumpf','Busch','Hügel']],INTOS=[['ans Wasserloch','zu den Felsen','zu den Akazien','an den Fluss','auf den Hügel','in den Busch','ins Grasland'],['an die Furt','an die Quelle','zu den Akazien','in die Steppe','in den Sumpf','in den Busch','auf den Hügel']];
+const AREAS=[['Wasserloch','Felsen','Akazien','Fluss','Hügel','Busch','Grasland'],['Furt','Quelle','Akazien','Steppe','Sumpf','Busch','Hügel'],['Felsen','Akazien','Schlucht','Steppe','Hügel','Fluss','Furt','Dünen','Grasland','Palmen','Baobab','Busch']],INTOS=[['ans Wasserloch','zu den Felsen','zu den Akazien','an den Fluss','auf den Hügel','in den Busch','ins Grasland'],['an die Furt','an die Quelle','zu den Akazien','in die Steppe','in den Sumpf','in den Busch','auf den Hügel'],['zu den Felsen','zu den Akazien','in die Schlucht','in die Steppe','auf den Hügel','an den Fluss','an die Furt','in die Dünen','ins Grasland','zu den Palmen','zum Baobab','in den Busch']];
+const WEG=RANGE.map((n,t)=>t===7?'immer am Fluss':n>90?'überall':n+' weit'),big=()=>S?.map===2;
 const COL=ART.COL;
 const pic=ART.pic;
 const LOCK='<path d="M-6-2v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#2c1c10" stroke-width="3"/><rect x="-9" y="-3" width="18" height="14" rx="3" fill="#2c1c10"/><circle cy="4" r="2" fill="#fff3d9"/>';
@@ -204,8 +233,8 @@ const byTusk=(s,a)=>lead(s,a)>=0&&str(s,0,a)===str(s,1,a);
 const TUSK='<g transform="translate(0 -24)"><circle r="10" fill="#ffce3a" stroke="#fff6e3" stroke-width="1.500"/><use href="#f-elephant" transform="translate(-1 6) scale(.13)"/></g>';
 const DROP='<path d="M0-6q5 6 5 8a5 5 0 0 1-10 0Q-5 0 0-6z" fill="#2f8fb0" stroke="#fff6e3" stroke-width="1.500"/>';
 // Schild: links Blau, Mitte Punkte des Gebiets, rechts Rot
-const sign=(x,y,pt,l)=>{const d=q=>l===1-q||(!x&&!y);return`<g transform="translate(0 -43)"><path d="M-1-11h-28a11 11 0 0 0 0 22h28z" fill="${d(0)?'#85776a':COL[0]}"/><path d="M1-11h32q6 0 6 6V5q0 6-6 6H1z" fill="${d(1)?'#85776a':COL[1]}"/><text x="-26.500" y="5.200" font-size="${x>9?14.500:16}" style="fill:#fff">${x}</text><text x="26" y="5.200" font-size="${y>9?14.500:16}" style="fill:#fff">${y}</text><circle r="12.500" fill="#ffce3a" stroke="#fff6e3" stroke-width="2"/><text y="5.500" font-size="15.500" style="font-family:Grandstander,sans-serif">${pt}</text></g>`};
-const name=(n,w)=>`<g transform="translate(${w?5:0} 37)"><text font-size="13.500" stroke="#fff6e3" stroke-width="3.500" stroke-linejoin="round" paint-order="stroke">${n}</text>${w?`<g transform="translate(${-n.length*3.700-9} -4)">${DROP}</g>`:''}</g>`;
+const sign=(x,y,pt,l)=>{const d=q=>l===1-q||(!x&&!y);return`<g transform="translate(0 ${ART.G.sg})"><path d="M-1-11h-28a11 11 0 0 0 0 22h28z" fill="${d(0)?'#85776a':COL[0]}"/><path d="M1-11h32q6 0 6 6V5q0 6-6 6H1z" fill="${d(1)?'#85776a':COL[1]}"/><text x="-26.500" y="5.200" font-size="${x>9?14.500:16}" style="fill:#fff">${x}</text><text x="26" y="5.200" font-size="${y>9?14.500:16}" style="fill:#fff">${y}</text><circle r="12.500" fill="#ffce3a" stroke="#fff6e3" stroke-width="2"/><text y="5.500" font-size="15.500" style="font-family:Grandstander,sans-serif">${pt}</text></g>`};
+const name=(n,w)=>`<g transform="translate(${w?5:0} ${ART.G.nm})"><text font-size="13.500" stroke="#fff6e3" stroke-width="3.500" stroke-linejoin="round" paint-order="stroke">${n}</text>${w?`<g transform="translate(${-n.length*3.700-9} -4)">${DROP}</g>`:''}</g>`;
 
 let VW=null,S=null,duo=false,ai=1,camp=null,sel=-1,pend=null,busy=false,last=null,scored=null,hist=[],note='',run=0,shown=false,PF=[],cur=-1,store=true;
 const AREA=new Proxy({},{get:(_,a)=>AREAS[S?.map||0][a]}),INTO=new Proxy({},{get:(_,a)=>INTOS[S?.map||0][a]});
@@ -224,15 +253,15 @@ function draw(){
  sky(real);ART.map(base.map||0);
  for(const i of[0,1]){$('s'+i).lastChild.textContent=who(i);$('s'+i).firstChild.textContent=base.sc[i];$('s'+i).classList.toggle('on',!!S&&!scored&&!S.pick&&p===i)}
  $('day').textContent=S?`Tag ${base.round+1}/3`:'';
- const dest=pend&&pend.need?NB[pend.a]:[],bl=!rn&&!sn&&!scored&&S&&!S.pick?base.blk[p]:-1;let h='',lb='',figs=[];
+ const dest=pend&&pend.need?nb(S,pend.a):[],bl=!rn&&!sn&&!scored&&S&&!S.pick?base.blk[p]:-1;let h='',lb='',figs=[];
  ART.P.forEach(([x,y],a)=>{
-  const s0=str(v,0,a),s1=str(v,1,a),l=lead(v,a),ok=can&&(rn?(pend?dest.includes(a)||legs(base,p,rt)[a]:legs(base,p,rt)[a]):sn?dest.includes(a):sel>=0&&(pend?dest.includes(a):a!==bl&&(sel!==7||wet(base,a))));
+  const s0=str(v,0,a),s1=str(v,1,a),l=lead(v,a),ok=can&&(rn?(pend?dest.includes(a)||legs(base,p,rt)[a]:legs(base,p,rt)[a]):sn?dest.includes(a):sel>=0&&(pend?dest.includes(a):may(base,p,sel,a)));
   let cls='hx'+(ok?' can':'')+(!can||(!rn&&!sn&&sel<0)?' no':'');
   if(pend&&(pend.a===a||pend.d===a))cls+=' hit';
   if(!pend&&sel<0&&last&&(last.a===a||last.d===a))cls+=' last';
-  if(a===bl)cls+=' shut';if(scored&&scored[a]>=0)cls+=' w'+scored[a];
+  if(a===bl)cls+=' shut';else if(big()&&can&&!rn&&!sn&&sel>=0&&!pend&&!ok)cls+=' far';if(scored&&scored[a]>=0)cls+=' w'+scored[a];
   figs.push(...ART.cell(v.c[0][a],v.c[1][a],x,y,(q,t)=>sn?q===sn.p&&t===sn.m.t&&(ready()?pend.d===a:sn.m.a===a):ready()&&!bite?(rn?q===p&&t===rt&&pend.d===a:(q===p&&pend.a===a&&pend.t===t)||(q!==p&&pend.d===a&&pend.v===t)):rn&&can&&q===p&&t===rt&&legs(base,p,rt)[a]>0,(q,t)=>!scored&&((t===5&&v.gf[q][a]>0)||(t===7&&v.trap[q][a]>0))));
-  let gain='';if(can&&!rn&&!sn&&sel>=0&&!pend&&a!==bl&&(sel!==7||wet(base,a))){const gx=copy(base);gx.c[p][a][sel]++;const hit=springs(base,p,sel,a)?'Krokodil':targets(base,p,sel,a).length?'verjagt':wants(base,p,sel,a).length?'bewacht':'';gain=`<g transform="translate(0 30)"><rect x="-${hit?35:19}" y="-12" width="${hit?70:38}" height="23" rx="11.500" fill="#ffce3a" stroke="#fff6e3" stroke-width="1.500"/><text y="4.500" font-size="14">${hit||'+'+(str(gx,p,a)-str(base,p,a))}</text></g>`}
+  let gain='';if(can&&!rn&&!sn&&sel>=0&&!pend&&may(base,p,sel,a)){const gx=copy(base);gx.c[p][a][sel]++;const hit=springs(base,p,sel,a)?'Krokodil':targets(base,p,sel,a).length?'verjagt':wants(base,p,sel,a).length?'bewacht':'';gain=`<g transform="translate(0 ${ART.G.nm-7})"><rect x="-${hit?35:19}" y="-12" width="${hit?70:38}" height="23" rx="11.500" fill="#ffce3a" stroke="#fff6e3" stroke-width="1.500"/><text y="4.500" font-size="14">${hit||'+'+(str(gx,p,a)-str(base,p,a))}</text></g>`}
   const pt=scored?`<g class="pop" style="animation-delay:${.35+a*.13}s">`+(scored[a]>=0?`<circle cy="8" r="24" fill="${COL[scored[a]]}" stroke="#ffce3a" stroke-width="4"/><text y="16" font-size="24" style="fill:#fff">+${VAL[a]}</text>`:`<circle cy="8" r="18" fill="#fff6e3"/><text y="14" font-size="18">0</text>`)+(trost(base,a)?`<g transform="translate(${scored[a]?-28:28} 28)"><circle r="14" fill="${COL[1-scored[a]]}" stroke="#fff6e3" stroke-width="2.500"/><text y="5" font-size="14.500" style="fill:#fff">+${trost(base,a)}</text></g>`:'')+'</g>':'';
   const lk=a===bl||(ready()&&pend.t===4&&!rn&&pend.a===a)?`<g transform="translate(0 -6)"><circle r="16" cy="2" fill="#fff6e3"/>${LOCK}</g>`:'';
   h+=`<g class="${cls}" data-a="${a}" role="button" tabindex="${ok?0:-1}" aria-label="${AREA[a]}, ${VAL[a]} Punkte, ${who(0)} ${s0}, ${who(1)} ${s1}${a===bl?', gesperrt':''}"><polygon points="${ART.hx(64,x,y)}"/></g>`;
@@ -241,14 +270,14 @@ function draw(){
  ART.cells(h);ART.animals(figs);ART.lab(lb);if(!VW)ART.clear();
  // Hände
  const pk=S&&S.pick,hp=pk?pk.p:vsAI()?0:p,o=1-hp,kit=base.kits[hp],hid=conceal()||(pk&&pk.cover);
- $('hand').className=kit.length>3?'four':'';
- $('hand').innerHTML=hid?'<div class="bk"></div>'.repeat(3):pk?kit.map(t=>{const n=pk.n[t],sum=pk.n.reduce((a,b)=>a+b);return`<div class="pk">${pic(t,pk.p)}<span>${NAME[t]}</span><small>${S.pool[pk.p][t]-n} im Vorrat</small><div><button data-m="${t}" aria-label="${NAME[t]} weniger" ${n?'':'disabled'}>−</button><b>${n}</b><button data-p="${t}" aria-label="${NAME[t]} mehr" ${sum<5&&n<S.pool[pk.p][t]?'':'disabled'}>+</button></div></div>`}).join(''):kit.map(t=>`<button data-t="${t}" aria-pressed="${sel===t}" ${!can||rn||sn||!base.hand[hp][t]?'disabled':''}>${pic(t,hp)}<span>${base.hand[hp][t]} × ${NAME[t]}</span><small>${SHORT[t]}</small></button>`).join('');
+ $('hand').className=kit.length>3?'four':'';$('app').className=S&&big()?'big':'';
+ $('hand').innerHTML=hid?'<div class="bk"></div>'.repeat(3):pk?kit.map(t=>{const n=pk.n[t],sum=pk.n.reduce((a,b)=>a+b);return`<div class="pk">${pic(t,pk.p)}<span>${NAME[t]}</span><small>${S.pool[pk.p][t]-n} im Vorrat</small><div><button data-m="${t}" aria-label="${NAME[t]} weniger" ${n?'':'disabled'}>−</button><b>${n}</b><button data-p="${t}" aria-label="${NAME[t]} mehr" ${sum<5&&n<S.pool[pk.p][t]?'':'disabled'}>+</button></div></div>`}).join(''):kit.map(t=>`<button data-t="${t}" aria-pressed="${sel===t}" ${!can||rn||sn||!base.hand[hp][t]?'disabled':''}>${pic(t,hp)}<span>${base.hand[hp][t]} × ${NAME[t]}</span><small>${big()?WEG[t]:SHORT[t]}</small></button>`).join('');
  const ok2=base.kits[o];
- $('opp').innerHTML=S&&S.pool?`<span>${who(o)}, noch nicht gesetzt:</span>`+ok2.map(t=>`<span style="display:inline-flex;align-items:center;gap:3px">${pic(t,o)}${unseen(S,o)[t]}</span>`).join('')+(pk?'':`<span>(${left(S,o)} davon heute)</span>`):S?`<span>${who(o)} hat noch:</span>`+(ok2.flatMap(t=>Array(base.hand[o][t]).fill(pic(t,o))).join('')||'keine Tiere'):'';
- $('undo').disabled=busy||!hist.length;
+ $('opp').innerHTML=S&&S.pool?`<span class="t">${who(o)}, noch nicht gesetzt:</span>`+ok2.map(t=>`<span style="display:inline-flex;align-items:center;gap:3px">${pic(t,o)}${unseen(S,o)[t]}</span>`).join('')+(pk?'':`<span class="t">(${left(S,o)} davon heute)</span>`):S?`<span class="t">${who(o)} hat noch:</span>`+(ok2.flatMap(t=>Array(base.hand[o][t]).fill(pic(t,o))).join('')||'keine Tiere'):'';
+ $('undo').disabled=busy||!hist.length;$('undo').textContent=S&&big()?'↶':'Zug zurück';$('undo').setAttribute('aria-label','Zug zurück');
  // Text und Aktion
  let m=note,act='';const nt=note?note+' ':'';
- if(scored){const g=base.days.at(-1);m=`${nt}Die Sonne geht unter. ${who(0)} ${vsAI()?'bekommst':'bekommt'} ${g[0]} Punkte, ${vsAI()?'der Computer':who(1)} ${g[1]}.`+A7.map(a=>byTusk(base,a)?` ${AREA[a]}: Gleichstand, der Elefant entscheidet für ${wem(lead(base,a))}.`:'').join('')+A7.map(a=>trost(base,a)?` ${AREA[a]}: Der Geier holt noch ${trost(base,a)} ${trost(base,a)===1?'Punkt':'Punkte'} für ${wem(1-lead(base,a))}.`:'').join('');act=`<button class="go" id="next">${base.round<2?'Nächster Tag':'Zum Ergebnis'}</button>`}
+ if(scored){const g=base.days.at(-1);m=`${nt}Die Sonne geht unter. ${who(0)} ${vsAI()?'bekommst':'bekommt'} ${g[0]} Punkte, ${vsAI()?'der Computer':who(1)} ${g[1]}.`+A(S).map(a=>byTusk(base,a)?` ${AREA[a]}: Gleichstand, der Elefant entscheidet für ${wem(lead(base,a))}.`:'').join('')+A(S).map(a=>trost(base,a)?` ${AREA[a]}: Der Geier holt noch ${trost(base,a)} ${trost(base,a)===1?'Punkt':'Punkte'} für ${wem(1-lead(base,a))}.`:'').join('');act=`<button class="go" id="next">${base.round<2?'Nächster Tag':'Zum Ergebnis'}</button>`}
  else if(can&&rn){
   if(!pend)m=rt===10?`${nt}Guten Morgen${duo?', '+who(p):''}! Eines deiner Gnus darf ein Gebiet weiterziehen. Tippe auf ein Gnu.`:`${nt}${vsAI()?'Dein Gepard darf':`${who(p)}: Dein Gepard darf`} jetzt noch laufen. Tippe auf ihn.`;
   else if(pend.d<0)m=rt===10?'Wohin soll das Gnu ziehen?':'Wohin soll der Gepard laufen?';
@@ -257,7 +286,7 @@ function draw(){
  else if(can&&sn){const w=NOM[sn.m.t],me=vsAI()?'Dein Krokodil':`Das Krokodil von ${who(p)}`;m=pend.d<0?`${nt}${me} schnappt zu! Wohin soll ${w} fliehen?`:`${me} verjagt ${ACC[sn.m.t].replace(/^einen/,'den').replace(/^eine/,'die').replace(/^ein/,'das')} ${INTO[pend.d]}.`;act=`<button class="go" id="bite" ${ready()?'':'disabled'}>Verjagen</button>`}
  else if(can){
   if(sel<0)m=nt+(vsAI()?'Du bist dran: Wähle ein Tier.':`${who(p)} ist dran: Wähle ein Tier.`)+(bl>=0?` ${AREA[bl]} ist für diesen Zug gesperrt.`:'');
-  else if(!pend)m=`Wohin mit ${DEM[sel]}? Tippe auf ein ${sel===7?'Wassergebiet':'Gebiet'}.`;
+  else if(!pend)m=`Wohin mit ${DEM[sel]}? Tippe auf ein ${big()?'helles Gebiet':sel===7?'Wassergebiet':'Gebiet'}.`;
   else{
    if(bite)m=`${AREA[pend.a]}: Hier lauert ein Krokodil. ${NOM[pend.t][0].toUpperCase()+NOM[pend.t].slice(1)} würde sofort in ein Nachbargebiet verjagt, und ${vsAI()?'der Computer':who(1-p)} bestimmt, wohin.`;
    else if(pend.need&&pend.d<0)m=pend.v>=0?`Wohin soll ${NOM[pend.v]} fliehen? Tippe auf ein Nachbargebiet.`:`Welches Tier soll ${pend.t===9?'deine Büffelherde':'dein Löwe'} verjagen?`;
@@ -265,12 +294,12 @@ function draw(){
    const tg=pend.need?targets(base,p,pend.t,pend.a):[];
    if(tg.length>1)act+=tg.map(t=>`<button data-v="${t}" style="${pend.v===t?'background:var(--sun)':''}">${NAME[t]} verjagen</button>`).join('');
    act+=`<button id="back">Zurück</button><button class="go" id="set" ${ready()?'':'disabled'}>Setzen</button>`}
-  if(sel>=0&&!pend)act='<button id="back">Anderes Tier</button>'}
+  if(sel>=0&&!pend&&!big())act='<button id="back">Anderes Tier</button>'}
  if(pk){const sum=pk.n.reduce((a,b)=>a+b);
   if(pk.cover){m=`${nt}Jetzt wählt ${who(pk.p)}. ${who(1-pk.p)} schaut weg.`;act=`<button class="go" id="uncover">Ich bin ${who(pk.p)}</button>`}
   else{m=`${nt}Wähle geheim 5 Tiere für Tag ${S.round+1}.`;act=`<p style="flex:0 1 auto">${sum} von 5 gewählt</p><button class="go" id="picked" ${sum===5?'':'disabled'}>Fertig</button>`}}
  else if(conceal()){m=`${nt}${who(p)} ist dran.`;act=`<button class="go" id="show">Tiere von ${who(p)} zeigen</button>`}
- $('msg').textContent=m;$('act').innerHTML=act;save();
+ $('msg').textContent=m;$('act').innerHTML=act;$('panel').classList.toggle('acts',!!act&&!pk);save();
 }
 const wem=p=>vsAI()?(p?'den Computer':'dich'):who(p);
 const say=(p,m)=>`${who(p)} setzt ${ACC[m.t]} ${INTO[m.a]}${m.d>=0?` und verjagt ${ACC[m.v]} ${INTO[m.d]}`:''}.`;
@@ -285,7 +314,7 @@ function play(m){const p=S.turn,o=1-p;
  show(B,X,p,m,k,mine,r).then(()=>{if(r!==run)return;busy=false;VW=null;S=X;last=k||m;S.turn=o;k&&m.x===undefined?later(go,900):go()})}
 // Zeigt den Zug: Tier kommt an, Löwe brüllt oder Krokodil schnappt, vertriebenes Tier läuft davon
 async function show(B,X,p,m,k,mine,r){const o=1-p,ok=()=>r===run,at=(s,q,a,t)=>ART.slot(s.c[q][a],q,a,t);let M=copy(B);M.hand[p][m.t]--;
- if(!mine||(k&&m.x===undefined)){VW=M;draw();const t=at({c:apply({...B,trap:[A7.map(()=>0),A7.map(()=>0)]},p,{...m,v:-1,d:-1}).c},p,m.a,m.t),off=await ART.move(m.t,p,p?[430,t[1]-26]:[t[0]-60,452],t);if(!ok())return;off&&setTimeout(off,0)}
+ if(!mine||(k&&m.x===undefined)){VW=M;draw();const t=at({c:apply({...B,trap:[A(S).map(()=>0),A(S).map(()=>0)]},p,{...m,v:-1,d:-1}).c},p,m.a,m.t),off=await ART.move(m.t,p,big()?[t[0]+(p?18:-18),p?20:600]:p?[430,t[1]-26]:[t[0]-60,452],t);if(!ok())return;off&&setTimeout(off,0)}
  if(k){const G=copy(M);G.c[p][m.a][m.t]++;const from=at(G,p,m.a,m.t);VW=G;draw();await ART.shout(m.a,true);if(!ok())return;VW=M;draw();await ART.move(m.t,p,from,at(X,p,k.d,m.t));return}
  M=copy(X);if(m.d>=0){const G=copy(B);G.c[p][m.a][m.t]++;VW=G;draw();const from=at(B,o,m.a,m.v);await ART.shout(m.a);if(!ok())return;M.c[o][m.d][m.v]--;if(M.gf[o][m.d]>M.c[o][m.d][5])M.gf[o][m.d]=M.c[o][m.d][5];M.trap=B.trap;VW=M;draw();await ART.move(m.v,o,from,at(X,o,m.d,m.v))}
  else{VW=M;draw()}}
@@ -298,16 +327,16 @@ function runs(){while(S.run.length&&!canRun(S,S.run[0],S.rt||5))S.run=S.run.slic
  if(vsAI()&&S.turn===1){const r=bestRun(S,1,S.rt||5);if(!r){S.run=S.run.slice(1);return runs()}note=S.rt===10?`Ein Gnu vom Computer zieht ${INTO[r.d]}.`:`Der Gepard vom Computer läuft ${INTO[r.d]}.`;return dash(1,r.a,r.d)}
  draw()}
 // Morgen: Gnus sind gezogen, jetzt beginnt der Tag
-function morgen(){S.run=null;S.rt=5;S.gw=[0,1].map(()=>A7.map(()=>0));S.turn=S.starter;pend=null;sel=-1;note=(note?note+' ':'')+`${who(S.turn)} ${S.turn===0&&vsAI()?'beginnst':'beginnt'}.`;S.pool?startPick():step()}
+function morgen(){S.run=null;S.rt=5;S.gw=[0,1].map(()=>A(S).map(()=>0));S.turn=S.starter;pend=null;sel=-1;note=(note?note+' ':'')+`${who(S.turn)} ${S.turn===0&&vsAI()?'beginnst':'beginnt'}.`;S.pool?startPick():step()}
 function step(){if(S.snap){pend={a:S.snap.m.a,d:-1,need:true};busy=false;return draw()}if(!left(S,0)&&!left(S,1))return runs();if(vsAI()&&S.turn===1){const keep=note,erst=!S.round&&left(S,0)+left(S,1)===10&&S.cfg?.rnd&&!S.pool;note=erst?keep:'Der Computer überlegt …';const r=++run;busy=true;draw();note=keep;setTimeout(()=>{if(r!==run)return;const m=think(S,1,ai);busy=false;play(m)},erst?2600:650)}else{busy=false;draw()}}
 let cfg=null;
 function begin(c){if(c.rnd)c={...c,kits:[c.kits[0],zufall(c)]};cfg=c;run++;VW=null;duo=!!c.duo;ai=c.ai;camp=c.camp??null;S=fresh(c.kits,c.secret,c.map||0);S.cfg=c;S.starter=S.turn=Math.random()<.5?0:1;sel=-1;pend=last=scored=null;hist=[];busy=false;note=S.turn===0&&vsAI()?'Du beginnst.':`${who(S.turn)} beginnt.`;if(c.rnd){const n=c.kits[1].map(t=>NAME[t]);note=`Der Computer spielt mit ${n.slice(0,-1).join(', ')} und ${n.at(-1)}. ${note}`}open();c.secret?startPick():step();scrollTo(0,0)}
 function pickArea(a){if(!human())return;
- if(S.snap){if(NB[S.snap.m.a].includes(a)){pend.d=a;draw()}return}
- if(S.run){if(pend&&pend.a!==a&&NB[pend.a].includes(a))pend.d=a;else if(legs(S,S.turn,S.rt||5)[a])pend={a,d:-1,need:true};else return;return draw()}
+ if(S.snap){if(nb(S,S.snap.m.a).includes(a)){pend.d=a;draw()}return}
+ if(S.run){if(pend&&pend.a!==a&&nb(S,pend.a).includes(a))pend.d=a;else if(legs(S,S.turn,S.rt||5)[a])pend={a,d:-1,need:true};else return;return draw()}
  if(sel<0)return;
- if(pend&&pend.need&&pend.v>=0&&NB[pend.a].includes(a)){pend.d=a;return draw()}
- if(a===S.blk[S.turn]||(sel===7&&!wet(S,a)))return;
+ if(pend&&pend.need&&pend.v>=0&&nb(S,pend.a).includes(a)){pend.d=a;return draw()}
+ if(!may(S,S.turn,sel,a))return;
  const g=targets(S,S.turn,sel,a);pend={t:sel,a,v:g.length===1?g[0]:-1,d:-1,need:g.length>0};draw()}
 
 // Kampagne
@@ -317,7 +346,11 @@ let delAsk=false;
 function campaign(i){cur=i;delAsk=false;$('del').textContent='Spielstand löschen';const p=PF[i];$('t5').textContent=p.name;$('cstyle').textContent=`Du spielst als ${STYLE[p.style]}.`;
  $('lvls').innerHTML=LEVELS.map((l,k)=>`<button data-l="${k}" class="${k===p.done?'now':''}">${pic(l.t[0],2)}<span>Level ${k+1}: ${l.name}<small>${k<p.done?'Geschafft, noch einmal spielen':k===p.done?'Jetzt spielen':'Noch nicht geschafft'}</small></span></button>`).join('');open('dCamp')}
 const kitRow=(name,list,on)=>`<div class="kit${list.length===3?' k3':''}">${list.map(t=>`<label>${`<input type="radio" name="${name}" value="${t}" ${t===on?'checked':''}>`}${t<0?'Ohne Schlaue':pic(t,0)+NAME[t]}</label>`).join('')}</div>`;
+// Kleine Karte mit der Reichweite vom Elefanten in der Dünen-Ecke aus
+function weite(){ART.geo(0);const m=MAPS[2],from=8,pt=m.xy.map(([x,y])=>[96+x*19.5,23+y*30.5]),d=DIST[2][from],hop=[1,.95,.6,.32,.08];
+ $('ex').innerHTML=pt.map(([x,y],a)=>`<polygon points="${ART.hx(21.5,x,y)}" fill="#0f6b78" fill-opacity="${hop[d[a]]}" stroke="#fff6e3" stroke-width="2"/>`).join('')+`<use href="#f-elephant" transform="translate(${pt[from][0]-1} ${pt[from][1]+12}) scale(.22)"/>`+[[0,'1 Gebiet',.95],[1,'2 Gebiete',.6],[5,'3 Gebiete',.32],[11,'überall',0]].map(([t,x,o],i)=>`<g transform="translate(204 ${10+i*38})"><rect width="146" height="34" rx="11" fill="${o?'#0f6b78':'#fff6e3'}" fill-opacity="${o||1}"/><rect x="2" y="2" width="42" height="30" rx="9" fill="#fff6e3"/><use href="#f-${ART.KEY[t]}" transform="translate(22 29) scale(.23)"/><text x="94" y="22" font-size="14.500" style="fill:${o>.5?'#fff':'#2b1c12'}">${x}</text></g>`).join('');ART.geo()}
 function example(k){$('ex').setAttribute('aria-label',LEVELS[k].cap);
+ if(k===10)return weite();
  if(k===4){const row=(y,q,l,ts)=>`<text x="180" y="${y}" font-size="14">${l}</text>`+ts.map((t,i)=>`<g transform="translate(${68+i*56} ${y+36})">${t===99?`<g transform="translate(-24 -26) scale(1.200)">${ART.CARD}</g>`:`<rect x="-25" y="-27" width="50" height="52" rx="12" fill="#fff6e3"/><use href="#f-${ART.KEY[t]}" transform="translate(-1 20) scale(.36)"/>`}</g>`).join('');$('ex').innerHTML=row(24,0,'Deine Auswahl für heute',[0,1,1,1,3])+row(102,1,'Das siehst du vom Computer',[99,99,99,99,99]);return}
  if(k===5)return pair([[0,{7:1},{1:1},0,7],[5,{},{1:1}]],1);
  if(k===6)return pair([[0,{8:1},{}],[0,{2:1,8:1},{}]],0);
@@ -328,7 +361,7 @@ function example(k){$('ex').setAttribute('aria-label',LEVELS[k].cap);
 const EX=[[[0,{1:2},{}],[0,{1:1},{2:1}]],[[0,{1:2,3:1},{}],[0,{1:2,3:1},{2:1}]],[[3,{},{1:1}],[3,{4:1},{1:1},1]],[[4,{5:1},{}],[3,{0:1,5:1},{4:1}]]];
 function pair(L,mp){const Z=o=>{const z=zero();for(const t in o)z[t]=o[t];return z},E=L.map(([a,x,y,l,k,z])=>[a,Z(x),Z(y),l,k,z]);
  
- $('ex').innerHTML=E.map(([a,c0,c1,lk,mk,zz],i)=>{const sz={map:mp,c:[c0,c1].map(c=>A7.map(q=>q===a?c:zero()))},x=str(sz,0,a),y=str(sz,1,a);return`<g transform="translate(${i?270:90} 84)">${ART.tile(mp,a,'ex'+i)}${ART.cell(c0,c1,0,0,null,(q,t)=>!q&&t===mk).sort((a,b)=>a.y-b.y).map(o=>o.h+o.b).join('')}${sign(x,y,MAPS[mp].val[a],x===y?-1:x>y?0:1)}${lk?`<g transform="translate(0 -10)"><circle r="15" cy="2" fill="#fff6e3"/>${LOCK}</g>`:''}${zz||''}</g>`}).join('')+`<path d="M170 84h14" stroke="#2c1c10" stroke-width="5"/><path d="M182 74l14 10-14 10z" fill="#2c1c10"/>`}
+ ART.geo(mp);$('ex').innerHTML=E.map(([a,c0,c1,lk,mk,zz],i)=>{const sz={map:mp,c:[c0,c1].map(c=>AR[mp].map(q=>q===a?c:zero()))},x=str(sz,0,a),y=str(sz,1,a);return`<g transform="translate(${i?270:90} 84)">${ART.tile(mp,a,'ex'+i)}${ART.cell(c0,c1,0,0,null,(q,t)=>!q&&t===mk).sort((a,b)=>a.y-b.y).map(o=>o.h+o.b).join('')}${sign(x,y,MAPS[mp].val[a],x===y?-1:x>y?0:1)}${lk?`<g transform="translate(0 -10)"><circle r="15" cy="2" fill="#fff6e3"/>${LOCK}</g>`:''}${zz||''}</g>`}).join('')+`<path d="M170 84h14" stroke="#2c1c10" stroke-width="5"/><path d="M182 74l14 10-14 10z" fill="#2c1c10"/>`;ART.geo()}
 let lv=0;
 function intro(k){lv=k;const l=LEVELS[k],p=PF[cur];$('ip').innerHTML=l.t.map(t=>pic(t,2)).join('');$('ip').className=l.t.length>1?'pair':'';$('t6').textContent=`Level ${k+1}: ${l.name}`;$('ir').textContent=l.rule;example(k);$('ic').textContent=l.cap;
  $('ikit').innerHTML=l.choose?`<p>${l.choose.length>1?'Diese Tiere nimmst du mit:':'Welches Schwergewicht nimmst du mit?'}</p>`+l.choose.map((c,i)=>kitRow('l'+i,c,c[0])).join(''):'';
